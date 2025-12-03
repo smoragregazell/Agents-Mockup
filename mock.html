@@ -1,0 +1,3236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes - CORPORATIVO ZELL S.A. DE C.V.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            background-color: #2a2a2a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header principal */
+        .header-main {
+            background-color: #4a4a4a;
+            padding: 6px 15px;
+            text-align: center;
+            border-bottom: 1px solid #666;
+        }
+
+        .header-main h1 {
+            font-size: 14px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        /* Barra de navegación superior */
+        .nav-bar {
+            background: linear-gradient(to bottom, #5a5a5a, #4a4a4a);
+            display: flex;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-right: 1px solid #666;
+            font-size: 11px;
+        }
+
+        .nav-bar a:hover {
+            background-color: #666;
+        }
+
+        .nav-bar a.active {
+            background-color: #d97b00;
+        }
+
+        .nav-bar .right-nav {
+            margin-left: auto;
+            display: flex;
+        }
+
+        .nav-bar .right-nav a {
+            border-left: 1px solid #666;
+            border-right: none;
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Menú lateral */
+        .sidebar {
+            width: 145px;
+            background-color: #333;
+            border-right: 1px solid #555;
+            font-size: 10px;
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid #444;
+        }
+
+        .sidebar-section-title {
+            background-color: #444;
+            color: #ff9900;
+            padding: 5px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sidebar-section-title::before {
+            content: "▪";
+        }
+
+        .sidebar-item {
+            padding: 4px 12px;
+            color: #ccc;
+            font-size: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .sidebar-item:hover {
+            background-color: #444;
+            color: #fff;
+        }
+
+        .sidebar-item.active {
+            background-color: #555;
+            color: #ff9900;
+        }
+
+        /* Área de contenido */
+        .content {
+            flex: 1;
+            padding: 10px 15px;
+            background-color: #3a3a3a;
+        }
+
+        /* Título de sección */
+        .section-title {
+            color: #ff9900;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title::before {
+            content: "✦";
+            font-size: 11px;
+        }
+
+        /* Formulario de búsqueda */
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 30px;
+            margin-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label {
+            color: #ccc;
+            font-size: 11px;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .form-input {
+            background-color: #fff;
+            border: 1px solid #555;
+            padding: 3px 6px;
+            color: #000;
+            font-size: 11px;
+            flex: 1;
+        }
+
+        .form-input.small {
+            width: 60px;
+            flex: none;
+        }
+
+        .form-select {
+            background-color: #fff;
+            border: 1px solid #555;
+            padding: 3px 6px;
+            color: #000;
+            font-size: 11px;
+            flex: 1;
+        }
+
+        .btn-help {
+            background-color: #ddd;
+            border: 1px solid #999;
+            padding: 2px 8px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        /* Checkboxes row */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 8px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #ccc;
+        }
+
+        .checkbox-item input {
+            margin: 0;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+            border: 1px solid #999;
+            padding: 4px 15px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #000;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+
+        .registros-input {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+        }
+
+        .registros-input span {
+            color: #ccc;
+        }
+
+        .registros-input input {
+            width: 40px;
+            padding: 2px 4px;
+            font-size: 11px;
+        }
+
+        /* Tabs de funciones */
+        .function-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: #4a4a4a;
+            border: 1px solid #555;
+            margin: 10px 0 5px 0;
+        }
+
+        .function-tab {
+            padding: 6px 12px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            border-right: 1px solid #555;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .function-tab:hover {
+            background-color: #555;
+        }
+
+        .function-tab.highlight {
+            background-color: #ff9900;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Tabla de resultados */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            font-size: 10px;
+        }
+
+        .results-table th {
+            background: linear-gradient(to bottom, #5a5a5a, #4a4a4a);
+            color: #fff;
+            padding: 6px 8px;
+            text-align: left;
+            font-size: 10px;
+            font-weight: normal;
+            border: 1px solid #666;
+        }
+
+        .results-table td {
+            background-color: #2e2e2e;
+            padding: 6px 8px;
+            border: 1px solid #444;
+            font-size: 10px;
+            color: #ddd;
+        }
+
+        .results-table tr:hover td {
+            background-color: #383838;
+        }
+
+        .results-table tr.selected td {
+            background-color: #3a4a5a;
+        }
+
+        .importe-cell {
+            background-color: #ff9900 !important;
+            color: #000 !important;
+            font-weight: bold;
+        }
+
+        /* Radio button */
+        .radio-cell {
+            width: 25px;
+            text-align: center;
+        }
+
+        .radio-custom {
+            width: 12px;
+            height: 12px;
+            border: 2px solid #ff9900;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            background-color: #2a2a2a;
+        }
+
+        .radio-custom.selected {
+            background-color: #ff9900;
+        }
+
+        /* ========================================
+           MODAL REVISIÓN IA
+           ======================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-revision {
+            background-color: #3a3a3a;
+            border: 2px solid #666;
+            width: 98%;
+            max-width: 1100px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background-color: #4a4a4a;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #666;
+        }
+
+        .modal-title {
+            color: #ff9900;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-title::before {
+            content: "✦";
+        }
+
+        .modal-close {
+            background-color: #c00;
+            color: #fff;
+            border: none;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            background-color: #f00;
+        }
+
+        .modal-body {
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Info bar en modal */
+        .info-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: #aaa;
+            font-size: 10px;
+        }
+
+        .info-value {
+            background-color: #444;
+            border: 1px solid #555;
+            padding: 2px 8px;
+            color: #fff;
+            font-size: 10px;
+        }
+
+        .info-value.highlight {
+            background-color: #ff9900;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-resumen {
+            background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+            border: 1px solid #999;
+            padding: 3px 12px;
+            cursor: pointer;
+            font-size: 10px;
+            color: #000;
+            margin-left: 10px;
+        }
+
+        .btn-resumen:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+
+        /* Resumen en modal */
+        .summary-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            background-color: #2e2e2e;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .summary-icon.check {
+            background-color: #228b22;
+            color: #fff;
+        }
+
+        .summary-icon.cross {
+            background-color: #b22222;
+            color: #fff;
+        }
+
+        .summary-icon.warning {
+            background-color: #cc8800;
+            color: #fff;
+        }
+
+        .summary-count {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .summary-label {
+            font-size: 10px;
+            color: #aaa;
+        }
+
+        .summary-divider {
+            width: 1px;
+            height: 30px;
+            background-color: #555;
+            margin: 0 5px;
+        }
+
+        .summary-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .summary-stat-value {
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .summary-stat-label {
+            font-size: 9px;
+            color: #aaa;
+        }
+
+        /* Tabla dentro del modal */
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .modal-table th {
+            background: linear-gradient(to bottom, #5a5a5a, #4a4a4a);
+            color: #fff;
+            padding: 6px 6px;
+            text-align: left;
+            font-weight: normal;
+            border: 1px solid #666;
+            white-space: nowrap;
+        }
+
+        .modal-table td {
+            background-color: #2e2e2e;
+            padding: 6px 6px;
+            border: 1px solid #444;
+            color: #ddd;
+        }
+
+        .modal-table tr:hover td {
+            background-color: #383838;
+        }
+
+        /* Badges de resultado */
+        .result-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .result-badge.aprobado {
+            background-color: #228b22;
+            color: #fff;
+        }
+
+        .result-badge.rechazado {
+            background-color: #b22222;
+            color: #fff;
+        }
+
+        .result-badge.revision {
+            background-color: #cc8800;
+            color: #fff;
+        }
+
+        /* Barra de porcentaje */
+        .percentage-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .percentage-track {
+            width: 60px;
+            height: 10px;
+            background-color: #222;
+            border: 1px solid #555;
+        }
+
+        .percentage-fill {
+            height: 100%;
+        }
+
+        .percentage-fill.high {
+            background-color: #228b22;
+        }
+
+        .percentage-fill.medium {
+            background-color: #cc8800;
+        }
+
+        .percentage-fill.low {
+            background-color: #b22222;
+        }
+
+        .percentage-text {
+            font-weight: bold;
+            font-size: 10px;
+            min-width: 35px;
+        }
+
+        .percentage-text.high {
+            color: #4caf50;
+        }
+
+        .percentage-text.medium {
+            color: #ff9900;
+        }
+
+        .percentage-text.low {
+            color: #f44336;
+        }
+
+        .btn-detalle {
+            background: linear-gradient(to bottom, #5a5a5a, #4a4a4a);
+            border: 1px solid #666;
+            color: #fff;
+            padding: 3px 10px;
+            cursor: pointer;
+            font-size: 9px;
+        }
+
+        .btn-detalle:hover {
+            background: linear-gradient(to bottom, #6a6a6a, #5a5a5a);
+        }
+
+        /* Indicador IA */
+        .ia-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .ia-indicator.verified {
+            background-color: #4caf50;
+        }
+
+        .ia-indicator.pending {
+            background-color: #ff9900;
+        }
+
+        .ia-indicator.failed {
+            background-color: #f44336;
+        }
+
+        /* ========================================
+           MODAL DETALLE (segundo nivel)
+           ======================================== */
+        .modal-detalle {
+            background-color: #3a3a3a;
+            border: 2px solid #666;
+            width: 90%;
+            max-width: 850px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comparison-area {
+            display: flex;
+            gap: 2px;
+            margin: 10px 0;
+        }
+
+        .comparison-panel {
+            flex: 1;
+            background-color: #2e2e2e;
+            border: 1px solid #555;
+        }
+
+        .comparison-header {
+            background-color: #444;
+            padding: 6px 10px;
+            color: #ff9900;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .comparison-content {
+            padding: 15px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-content img {
+            max-width: 100%;
+            max-height: 400px;
+            border: 1px solid #666;
+        }
+
+        .data-panel {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .data-item-label {
+            color: #aaa;
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .data-item-value {
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            background-color: #444;
+            padding: 6px 10px;
+            border: 1px solid #555;
+        }
+
+        .transcription-text {
+            padding: 15px;
+            color: #ddd;
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .img-placeholder {
+            width: 180px;
+            height: 70px;
+            background: #444;
+            border: 1px solid #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #888;
+            font-size: 10px;
+        }
+
+        .divider-line {
+            height: 2px;
+            background-color: #555;
+            margin: 12px 0;
+        }
+
+        .detail-section-title {
+            color: #ff9900;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail-row {
+            display: flex;
+            border-bottom: 1px solid #444;
+            padding: 6px 0;
+        }
+
+        .detail-label {
+            width: 180px;
+            color: #aaa;
+            font-size: 10px;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #fff;
+            font-size: 10px;
+        }
+
+        .detail-value.match {
+            color: #4caf50;
+        }
+
+        .detail-value.no-match {
+            color: #f44336;
+        }
+
+        .detail-value.partial {
+            color: #ff9900;
+        }
+
+        /* Pseudo tabla de comparación */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 10px;
+        }
+
+        .comparison-table th {
+            background-color: #444;
+            color: #ff9900;
+            padding: 6px 8px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 1px solid #666;
+            border-top: 1px solid #666;
+        }
+
+        .comparison-table th:first-child {
+            border-left: 1px solid #666;
+        }
+
+        .comparison-table th:last-child {
+            border-right: 1px solid #666;
+        }
+
+        .comparison-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #444;
+            color: #ddd;
+        }
+
+        .comparison-table td:first-child {
+            border-left: 1px solid #666;
+            color: #aaa;
+        }
+
+        .comparison-table td:last-child {
+            border-right: 1px solid #666;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: 1px solid #666;
+        }
+
+        .comparison-table tr:hover td {
+            background-color: #383838;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .severity-badge.mayor {
+            background-color: #b22222;
+            color: #fff;
+        }
+
+        .severity-badge.menor {
+            background-color: #cc8800;
+            color: #fff;
+        }
+
+        .severity-badge.no_mencionado {
+            background-color: #666;
+            color: #fff;
+        }
+
+        .severity-badge.coincide {
+            background-color: #228b22;
+            color: #fff;
+        }
+
+        .modal-footer {
+            padding: 10px 12px;
+            border-top: 1px solid #555;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            background-color: #4a4a4a;
+        }
+
+        /* ========================================
+           MODAL RESUMEN (todos los análisis)
+           ======================================== */
+        .modal-resumen {
+            background-color: #3a3a3a;
+            border: 2px solid #666;
+            width: 95%;
+            max-width: 950px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resumen-body {
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .resumen-item {
+            background-color: #2e2e2e;
+            border: 1px solid #555;
+            margin-bottom: 20px;
+        }
+
+        .resumen-item-header {
+            background-color: #444;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #555;
+        }
+
+        .resumen-item-title {
+            color: #ff9900;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .resumen-item-body {
+            padding: 12px;
+        }
+
+        /* Footer del sistema */
+        .system-footer {
+            background-color: #333;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #555;
+            font-size: 10px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-main">
+        <h1>CORPORATIVO ZELL S.A. DE C.V.</h1>
+    </div>
+
+    <!-- Navegación -->
+    <div class="nav-bar">
+        <a href="#">Contabilidad</a>
+        <a href="#" class="active">Financiamiento</a>
+        <a href="#">Cobranza</a>
+        <a href="#">Prevención</a>
+        <a href="#">Catálogos</a>
+        <div class="right-nav">
+            <a href="#" style="color: #ff9900;">✦</a>
+            <a href="#">Logout</a>
+            <a href="#">Cerrar</a>
+            <a href="#">Password</a>
+            <a href="#">Mensajes</a>
+            <a href="#">Salir</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Financiamiento</div>
+                <div class="sidebar-item">Personas</div>
+                <div class="sidebar-item">Recepción Solicitud</div>
+                <div class="sidebar-item active">Consulta Solicitudes</div>
+                <div class="sidebar-item">Trabajar Solicitudes</div>
+                <div class="sidebar-item">Ajustes</div>
+                <div class="sidebar-item">Cancelaciones</div>
+                <div class="sidebar-item">Lote de Solicitudes</div>
+                <div class="sidebar-item">Negociaciones</div>
+                <div class="sidebar-item">Pagos en Lote</div>
+                <div class="sidebar-item">Duplicados</div>
+                <div class="sidebar-item">Pagos</div>
+                <div class="sidebar-item">IFE</div>
+                <div class="sidebar-item">Activar Creditos</div>
+                <div class="sidebar-item">Expedientes</div>
+                <div class="sidebar-item">Seleccion</div>
+                <div class="sidebar-item">Refinanciamientos</div>
+                <div class="sidebar-item">Captura Externa</div>
+                <div class="sidebar-item">Reembolsos</div>
+                <div class="sidebar-item">Renovaciones</div>
+                <div class="sidebar-item">Cotización</div>
+                <div class="sidebar-item">Prospectos</div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Lineas</div>
+                <div class="sidebar-item">Líneas</div>
+                <div class="sidebar-item">Cesiones</div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Interfases</div>
+                <div class="sidebar-item">Procesos</div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Reportes</div>
+                <div class="sidebar-item">Reportes Gerenciales</div>
+                <div class="sidebar-item">Reportes</div>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="content">
+            <div class="section-title">Solicitudes</div>
+
+            <!-- Formulario de búsqueda -->
+            <div class="search-form">
+                <div class="form-row">
+                    <span class="form-label">No. Cliente :</span>
+                    <input type="text" class="form-input small" value="0">
+                    <span style="flex:1"></span>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Capturista:</span>
+                    <input type="text" class="form-input">
+                    <button class="btn-help">?</button>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Vendedor :</span>
+                    <input type="text" class="form-input small">
+                    <button class="btn-help">?</button>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Estatus :</span>
+                    <select class="form-select">
+                        <option>Aut Comite</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">No. Solicitud :</span>
+                    <input type="text" class="form-input small" value="0">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Motivo :</span>
+                    <input type="text" class="form-input">
+                    <button class="btn-help">?</button>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Referencia :</span>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Fecha :</span>
+                    <input type="text" class="form-input small">
+                    <input type="text" class="form-input small">
+                    <input type="text" class="form-input small">
+                    <input type="text" class="form-input small">
+                    <div class="checkbox-item" style="margin-left: 10px;">
+                        <input type="checkbox"> <span>Captura</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" checked> <span>Estatus</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox"> <span>Cobro</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Apellidos :</span>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Nombres :</span>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Razon Social :</span>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Dependencia :</span>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Sucursal :</span>
+                    <input type="text" class="form-input small">
+                    <button class="btn-help">?</button>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Id Externo :</span>
+                    <input type="text" class="form-input">
+                    <div class="checkbox-item" style="margin-left: 10px;">
+                        <input type="checkbox"> <span>Checklist Pendiente</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">Tipo Financiamiento :</span>
+                    <select class="form-select" style="grid-column: span 2;"></select>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="action-buttons">
+                <button class="btn">Buscar</button>
+                <div class="checkbox-item">
+                    <input type="checkbox"> <span>Order Descending</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox"> <span>Archivo CSV</span>
+                </div>
+                <div class="registros-input">
+                    <span>Registros :</span>
+                    <input type="text" value="10">
+                    <input type="text" value="1" style="width: 30px;">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn">Atras</button>
+                <button class="btn">Nuevo</button>
+                <div class="checkbox-item">
+                    <input type="checkbox" checked> <span>Fisica</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox"> <span>Empresa</span>
+                </div>
+                <div style="margin-left: auto;">
+                    <button class="btn">Reportes</button>
+                </div>
+            </div>
+
+            <!-- Tabs de funciones -->
+            <div class="function-tabs">
+                <div class="function-tab">☐</div>
+                <div class="function-tab">Comentarios</div>
+                <div class="function-tab">EMail</div>
+                <div class="function-tab">SMS</div>
+                <div class="function-tab">Bitacora</div>
+                <div class="function-tab">Digitales</div>
+                <div class="function-tab">Requisitos</div>
+                <div class="function-tab">Revision</div>
+                <div class="function-tab">Id Fondeador</div>
+                <div class="function-tab">Vendedor</div>
+                <div class="function-tab">Ap Credito</div>
+                <div class="function-tab">Credit Line</div>
+                <div class="function-tab">Expediente Fisico</div>
+            </div>
+            <div class="function-tabs" style="margin-top: 0; border-top: none;">
+                <div class="function-tab">Enviar Solicitud</div>
+                <div class="function-tab">Sig. Etapa</div>
+                <div class="function-tab">Decision</div>
+                <div class="function-tab">Riesgo</div>
+                <div class="function-tab">Dispersal</div>
+                <div class="function-tab">Group</div>
+                <div class="function-tab">Contract</div>
+                <div class="function-tab">Internal Comment</div>
+                <div class="function-tab highlight" onclick="openRevisionIA()">Revisión IA</div>
+            </div>
+
+            <!-- Tabla de resultados -->
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25px;"></th>
+                        <th>Id Solicitud</th>
+                        <th>Fecha / Hora</th>
+                        <th>Cliente</th>
+                        <th>Nombre</th>
+                        <th>Estatus</th>
+                        <th>Motivo</th>
+                        <th>Fecha / Hora Status</th>
+                        <th>Importe</th>
+                        <th>Id Externo</th>
+                        <th>Tiempo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="selected">
+                        <td class="radio-cell"><span class="radio-custom selected"></span></td>
+                        <td style="color: #6af;">10814</td>
+                        <td>08/05/2024 11:25PM</td>
+                        <td>9292</td>
+                        <td>GARCIA COVARRUBIAS ISIS NAYELY</td>
+                        <td>Aut Comite</td>
+                        <td></td>
+                        <td>02/09/2024 10:11AM</td>
+                        <td class="importe-cell">8,000.00</td>
+                        <td></td>
+                        <td>449d 2h 30m</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="system-footer">
+        <span>JMORA - MORA JAVIER</span>
+        <span>Zell Enterprise 2023 v10.1 copyright 2008-2023</span>
+    </div>
+
+    <!-- ========================================
+         MODAL: REVISIÓN IA
+         ======================================== -->
+    <div class="modal-overlay" id="modalRevisionIA">
+        <div class="modal-revision">
+            <div class="modal-header">
+                <span class="modal-title">Revisión IA</span>
+                <button class="modal-close" onclick="closeRevisionIA()">X</button>
+            </div>
+            <div class="modal-body">
+                <!-- Info de solicitud -->
+                <div class="info-bar">
+                    <div class="info-item">
+                        <span class="info-label">Id Solicitud:</span>
+                        <span class="info-value highlight">10814</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cliente:</span>
+                        <span class="info-value">9292</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Nombre:</span>
+                        <span class="info-value">GARCIA COVARRUBIAS ISIS NAYELY</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Importe:</span>
+                        <span class="info-value highlight">8,000.00</span>
+                    </div>
+                    <button class="btn-resumen" onclick="openResumen()">Resumen</button>
+                </div>
+
+                <!-- Resumen -->
+                <div class="summary-bar">
+                    <div class="summary-item">
+                        <div class="summary-icon check">✓</div>
+                        <div>
+                            <div class="summary-count">10</div>
+                            <div class="summary-label">Aprobadas</div>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-icon cross">✗</div>
+                        <div>
+                            <div class="summary-count">1</div>
+                            <div class="summary-label">Rechazadas</div>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-icon warning">!</div>
+                        <div>
+                            <div class="summary-count">1</div>
+                            <div class="summary-label">Revisión</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-stat">
+                        <div class="summary-stat-value" style="color: #4caf50;">90%</div>
+                        <div class="summary-stat-label">Certeza Promedio</div>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-stat">
+                        <div class="summary-stat-value">$12.50</div>
+                        <div class="summary-stat-label">Costo Total</div>
+                    </div>
+                    
+                    <div class="summary-stat">
+                        <div class="summary-stat-value">$1.25</div>
+                        <div class="summary-stat-label">Costo Promedio</div>
+                    </div>
+                    
+                    <div class="summary-stat">
+                        <div class="summary-stat-value">4.5 seg</div>
+                        <div class="summary-stat-label">Duración Promedio</div>
+                    </div>
+                </div>
+
+                <!-- Tabla de verificaciones -->
+                <table class="modal-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 65px;">ID Actividad</th>
+                            <th>Descripción Actividad Checklist</th>
+                            <th style="width: 80px;">Revisión Usuario</th>
+                            <th style="width: 120px;">Fecha / Hora Análisis</th>
+                            <th style="width: 75px;">Revisión IA</th>
+                            <th style="width: 120px;">% Certeza</th>
+                            <th style="width: 50px;">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CHK-1294</td>
+                            <td><span class="ia-indicator failed"></span>Validacion Telefonica Exitosa</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill low" style="width: 78%;"></div>
+                                    </div>
+                                    <span class="percentage-text low">78%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1294')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1121</td>
+                            <td><span class="ia-indicator verified"></span>Validar RFC</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 95%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">95%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1121')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1039</td>
+                            <td><span class="ia-indicator verified"></span>Validar CLABE del cliente via BANXICO</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">100%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1039')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1097</td>
+                            <td><span class="ia-indicator verified"></span>Validar Fotografia Del Cliente</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 99%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">99%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1097')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1298</td>
+                            <td><span class="ia-indicator verified"></span>Validar Identificacion Oficial Frente</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">100%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1298')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1012</td>
+                            <td><span class="ia-indicator verified"></span>Validacion Talones de Pago</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:15AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">100%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1012')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1011</td>
+                            <td><span class="ia-indicator failed"></span>Validar Comprobante Dom</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge revision">A REVISAR</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill medium" style="width: 67%;"></div>
+                                    </div>
+                                    <span class="percentage-text medium">67%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1011')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1244</td>
+                            <td><span class="ia-indicator verified"></span>Validar Pagare Electronico</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 96%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">96%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1244')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-1034</td>
+                            <td><span class="ia-indicator verified"></span>Validar Carta de Liquidacion</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 95%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">95%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1034')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-008</td>
+                            <td><span class="ia-indicator verified"></span>Validar Firmas INE vs pagaré</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 85%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">85%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-008')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-2001</td>
+                            <td><span class="ia-indicator failed"></span>Validar Firmas INE vs doc</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge rechazado">RECHAZADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill low" style="width: 83%;"></div>
+                                    </div>
+                                    <span class="percentage-text low">83%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-2001')">Ver</button></td>
+                        </tr>
+                        <tr>
+                            <td>CHK-3732</td>
+                            <td><span class="ia-indicator verified"></span>Validar Calculo De Capacidad De Pago</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 80%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">80%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-3732')">Ver</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL: DETALLE DE VERIFICACIÓN
+         ======================================== -->
+    <div class="modal-overlay" id="modalDetalle">
+        <div class="modal-detalle">
+            <div class="modal-header">
+                <span class="modal-title" id="detalleTitle">Detalle Verificación</span>
+                <button class="modal-close" onclick="closeDetalle()">X</button>
+            </div>
+            <div class="modal-body" id="detalleBody">
+                <!-- El contenido se carga dinámicamente -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeDetalle()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL: RESUMEN (todos los análisis completos)
+         ======================================== -->
+    <div class="modal-overlay" id="modalResumen">
+        <div class="modal-resumen">
+            <div class="modal-header">
+                <span class="modal-title">Resumen de Todos los Análisis - Solicitud 10814</span>
+                <button class="modal-close" onclick="closeResumen()">X</button>
+            </div>
+            <div class="resumen-body">
+                
+                <!-- ==================== CHK-1294 ==================== -->
+                <div class="resumen-item">
+                    <div class="resumen-item-header">
+                        <span class="resumen-item-title">CHK-1294: Validacion Telefonica Exitosa</span>
+                        <button class="toggle-resumen" onclick="toggleResumenItem(this)" style="width: auto; padding: 0 8px; background: transparent; color: #888; font-size: 10px; border: none; cursor: pointer;">▼</button>
+                    </div>
+                    <div class="resumen-item-body">
+                        <div class="info-bar">
+                            <div class="info-item">
+                                <span class="info-label">Revisión IA:</span>
+                                <span class="result-badge rechazado">RECHAZADO</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Revisión Usuario:</span>
+                                <span class="result-badge rechazado">RECHAZADO</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Certeza:</span>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill low" style="width: 78%;"></div>
+                                    </div>
+                                    <span class="percentage-text low">78%</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha Análisis:</span>
+                                <span class="info-value">02/09/2024 10:15AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Modelo IA:</span>
+                                <span class="info-value">ZellAgents</span>
+                            </div>
+                        </div>
+
+                        <div class="comparison-area">
+                            <div class="comparison-panel">
+                                <div class="comparison-header">LLAMADA TRANSCRITA</div>
+                                <div class="transcription-text">Damos inicio a la grabación de nuestro sistema, ¿cuál tomará registro de su huella de voz como prebiométrica? Esta llamada puede ser grabada o monitoreada para fines de calidad, duda, aclaración y o reclamación de la operación del crédito. ¿Acepta que esta conversación sea grabada? Sí. Muy bien. Haciendo la 1 a 18 p.m. horario Baja California del día 10 de octubre de 2025, conferencia telefónica entre FIMUBAC, SASB, SUFOM, ENR y Alberto Antonio Pérez Reyes le informamos que protegemos sus datos personales de conformidad con ley federal protección de datos y su reglamento, por lo que le invitamos a conocer nuestro aviso de privacidad en página de internet, www.credence.com.mx. Para poder verificar identidad requerimos que responda a las siguientes preguntas. ¿Cuál es su nombre completo? Alberto Antonio Pérez Reyes. ¿Cuál es su fecha de nacimiento? 27 de noviembre de 1990. ¿Cuál es su domicilio particular mencionando calle, número exterior, colonia, ciudad y código postal? Avenida Chapultepec 101, Pueblo Chapultepec, Ensenada, Baja California. Código postal 22785. ¿Cuál es su número celular? 646-172-2440. ¿Cuál es su correo electrónico? Vaquero039-arroba-gmail. ¿Cuál es el banco donde se realizará el depósito en caso de ser aprobado? Bancómetros. Muchas gracias, confirmo que usted está contratando un crédito de nómina bajo las siguientes condiciones. Montolínea de crédito $10,000, plazo es a 104 catorcenas, amortización es de $283.54, costo anual total o CAD es del 82.7%, sin IVA para fines informativos y de comparación una tasa fija de interés ordinaria del 42% anual. Para formalizar aceptación de términos, condiciones del contrato de adhesión, ¿cuál se encuentra registrada ante Conducef con el número 2408-140-004046-15-05453-169? Necesito que responda a las siguientes preguntas. ¿Puede confirmar el monto del crédito, plazo y el monto de cada uno de los pagos que está contratando, por favor? Sí, el monto es de $10,000, el plazo es de 104 catorcenas y el monto es de $283.54. Bien, acepto y se obliga expresamente a cumplir términos, condiciones del contrato de adhesión que le fue explicado. Por favor, con su voz confirme diciendo si acepto o no acepto. Ok. ¿Me confirma, por favor? Sí, sí acepto. ¿Autoriza de forma expresa domiciliaria la cuenta bancaria personal en caso de no recibir por completo el pago de sus amortizaciones? Sí, acepto. Bien, ¿autoriza AFIMUBAC, SAS, VESAFONM, ENR para que su información sea utilizada para el ofrecimiento de servicios financieros por medio de publicidad, promoción, telemarketing, aplicación móvil u otro que se cuente? Sí, acepto. ¿Aceptación ha sido registrada bajo número de operación 113-9090? Sí, acepto.</div>
+                            </div>
+                            <div class="comparison-panel">
+                                <div class="comparison-header">DATA A VALIDAR</div>
+                                <div class="data-panel">
+                                    <div class="data-item">
+                                        <div class="data-item-label">Producto</div>
+                                        <div class="data-item-value">credito_nomina</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Monto Crédito</div>
+                                        <div class="data-item-value">12,000</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Moneda</div>
+                                        <div class="data-item-value">MXN</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Plazo Meses</div>
+                                        <div class="data-item-value">52</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Periodicidad Pago</div>
+                                        <div class="data-item-value">catorcenal</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Tasa Interés Anual %</div>
+                                        <div class="data-item-value">42.0</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">CAT Anual %</div>
+                                        <div class="data-item-value">82.7</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Nombre Completo</div>
+                                        <div class="data-item-value">alberto antonio perez reyes</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Fecha de Nacimiento</div>
+                                        <div class="data-item-value">27 de noviembre de 1990</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Dirección</div>
+                                        <div class="data-item-value">avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Teléfono</div>
+                                        <div class="data-item-value">6461722440</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Correo</div>
+                                        <div class="data-item-value">vaquero039@gmail.com</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Empresa</div>
+                                        <div class="data-item-value">fimubac</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Banco</div>
+                                        <div class="data-item-value">bbva (bancomer)</div>
+                                    </div>
+                                    <div class="data-item">
+                                        <div class="data-item-label">Código Condusef</div>
+                                        <div class="data-item-value">2408-140-004046-15-05453-1119</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider-line"></div>
+
+                        <div class="detail-section-title">Análisis Detallado de IA</div>
+                        
+                        <div class="detail-row">
+                            <div class="detail-label">Método Confianza:</div>
+                            <div class="detail-value">0.78</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Validación:</div>
+                            <div class="detail-value no-match">✗ false</div>
+                        </div>
+
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Dato Sistema</th>
+                                    <th>Dato Documento</th>
+                                    <th>Severidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Monto Crédito</td>
+                                    <td>12,000</td>
+                                    <td>10,000</td>
+                                    <td><span class="severity-badge mayor">Mayor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Plazo</td>
+                                    <td>52 meses</td>
+                                    <td>104 catorcenas</td>
+                                    <td><span class="severity-badge mayor">Mayor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Periodicidad Pago</td>
+                                    <td>catorcenal</td>
+                                    <td>catorcenas</td>
+                                    <td><span class="severity-badge menor">Menor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Tasa Interés</td>
+                                    <td>42.0%</td>
+                                    <td>42%</td>
+                                    <td><span class="severity-badge menor">Menor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>CAT</td>
+                                    <td>82.7%</td>
+                                    <td>82.7%</td>
+                                    <td><span class="severity-badge coincide">Coincide</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Nombre Completo</td>
+                                    <td>alberto antonio perez reyes</td>
+                                    <td>alberto antonio perez reyes</td>
+                                    <td><span class="severity-badge coincide">Coincide</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dirección</td>
+                                    <td>avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</td>
+                                    <td>avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</td>
+                                    <td><span class="severity-badge coincide">Coincide</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Teléfono</td>
+                                    <td>6461722440</td>
+                                    <td>6461722440</td>
+                                    <td><span class="severity-badge coincide">Coincide</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Correo</td>
+                                    <td>vaquero039@gmail.com</td>
+                                    <td>vaquero039@gmail</td>
+                                    <td><span class="severity-badge menor">Menor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Banco</td>
+                                    <td>bbva (bancomer)</td>
+                                    <td>bancometros</td>
+                                    <td><span class="severity-badge mayor">Mayor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>CLABE</td>
+                                    <td>-</td>
+                                    <td>No mencionado</td>
+                                    <td><span class="severity-badge no_mencionado">No Mencionado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="detail-row" style="margin-top: 10px;">
+                            <div class="detail-label">Resumen:</div>
+                            <div class="detail-value partial">Monto Crédito: ✗, Plazo: ✗, Periodicidad: ✓, Tasa Interés: ✓, CAT: ✓, Nombre: ✓, Dirección: ✓, Teléfono: ✓, Correo: ✓, Banco: ✗, CLABE: -</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Comentarios:</div>
+                            <div class="detail-value">Se confirmaron datos personales pero varias condiciones del crédito difieren: monto y plazo distintos, banco no coincide. Tasas y CAT sí coinciden.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== CHK-1121 ==================== -->
+                <div class="resumen-item">
+                    <div class="resumen-item-header">
+                        <span class="resumen-item-title">CHK-1121: Validar RFC</span>
+                        <button class="toggle-resumen" onclick="toggleResumenItem(this)" style="width: auto; padding: 0 8px; background: transparent; color: #888; font-size: 10px; border: none; cursor: pointer;">▼</button>
+                    </div>
+                    <div class="resumen-item-body">
+                        <div class="info-bar">
+                            <div class="info-item">
+                                <span class="info-label">Revisión IA:</span>
+                                <span class="result-badge aprobado">APROBADO</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Revisión Usuario:</span>
+                                <span class="result-badge aprobado">APROBADO</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Certeza:</span>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 95%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">95%</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha Análisis:</span>
+                                <span class="info-value">02/09/2024 10:15AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Modelo IA:</span>
+                                <span class="info-value">ZellAgents</span>
+                            </div>
+                        </div>
+
+                        <div class="comparison-area">
+                            <div class="comparison-panel">
+                                <div class="comparison-header">RFC</div>
+                                <div class="comparison-content">
+                                    <img src="images/RFC_Verification_LAMJ010502270_20251125_132410_page-0001.jpg" alt="RFC" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                                </div>
+                            </div>
+                            <div class="comparison-panel">
+                                <div class="comparison-header">DATA A VALIDAR</div>
+                                <div class="data-panel">
+                                    <div class="data-item">
+                                        <div class="data-item-label">RFC</div>
+                                        <div class="data-item-value">LAMJ010502270</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider-line"></div>
+
+                        <div class="detail-section-title">Análisis Detallado de IA</div>
+                        
+                        <div class="detail-row">
+                            <div class="detail-label">Método Confianza:</div>
+                            <div class="detail-value match">1.0</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Validación:</div>
+                            <div class="detail-value match">✓ true</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeResumen()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Abrir modal Revisión IA
+        function openRevisionIA() {
+            document.getElementById('modalRevisionIA').classList.add('active');
+        }
+
+        // Cerrar modal Revisión IA
+        function closeRevisionIA() {
+            document.getElementById('modalRevisionIA').classList.remove('active');
+        }
+
+        // Abrir modal Detalle
+        function openDetalle(id) {
+            const modalTitle = document.getElementById('detalleTitle');
+            const modalBody = document.getElementById('detalleBody');
+            
+            if (id === 'CHK-1294') {
+                // Validacion Telefonica Exitosa - Transcripción vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1294: Validacion Telefonica Exitosa';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill low" style="width: 78%;"></div>
+                                </div>
+                                <span class="percentage-text low">78%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación transcripción vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">LLAMADA TRANSCRITA</div>
+                            <div class="transcription-text">Damos inicio a la grabación de nuestro sistema, ¿cuál tomará registro de su huella de voz como prebiométrica? Esta llamada puede ser grabada o monitoreada para fines de calidad, duda, aclaración y o reclamación de la operación del crédito. ¿Acepta que esta conversación sea grabada? Sí. Muy bien. Haciendo la 1 a 18 p.m. horario Baja California del día 10 de octubre de 2025, conferencia telefónica entre FIMUBAC, SASB, SUFOM, ENR y Alberto Antonio Pérez Reyes le informamos que protegemos sus datos personales de conformidad con ley federal protección de datos y su reglamento, por lo que le invitamos a conocer nuestro aviso de privacidad en página de internet, www.credence.com.mx. Para poder verificar identidad requerimos que responda a las siguientes preguntas. ¿Cuál es su nombre completo? Alberto Antonio Pérez Reyes. ¿Cuál es su fecha de nacimiento? 27 de noviembre de 1990. ¿Cuál es su domicilio particular mencionando calle, número exterior, colonia, ciudad y código postal? Avenida Chapultepec 101, Pueblo Chapultepec, Ensenada, Baja California. Código postal 22785. ¿Cuál es su número celular? 646-172-2440. ¿Cuál es su correo electrónico? Vaquero039-arroba-gmail. ¿Cuál es el banco donde se realizará el depósito en caso de ser aprobado? Bancómetros. Muchas gracias, confirmo que usted está contratando un crédito de nómina bajo las siguientes condiciones. Montolínea de crédito $10,000, plazo es a 104 catorcenas, amortización es de $283.54, costo anual total o CAD es del 82.7%, sin IVA para fines informativos y de comparación una tasa fija de interés ordinaria del 42% anual. Para formalizar aceptación de términos, condiciones del contrato de adhesión, ¿cuál se encuentra registrada ante Conducef con el número 2408-140-004046-15-05453-169? Necesito que responda a las siguientes preguntas. ¿Puede confirmar el monto del crédito, plazo y el monto de cada uno de los pagos que está contratando, por favor? Sí, el monto es de $10,000, el plazo es de 104 catorcenas y el monto es de $283.54. Bien, acepto y se obliga expresamente a cumplir términos, condiciones del contrato de adhesión que le fue explicado. Por favor, con su voz confirme diciendo si acepto o no acepto. Ok. ¿Me confirma, por favor? Sí, sí acepto. ¿Autoriza de forma expresa domiciliaria la cuenta bancaria personal en caso de no recibir por completo el pago de sus amortizaciones? Sí, acepto. Bien, ¿autoriza AFIMUBAC, SAS, VESAFONM, ENR para que su información sea utilizada para el ofrecimiento de servicios financieros por medio de publicidad, promoción, telemarketing, aplicación móvil u otro que se cuente? Sí, acepto. ¿Aceptación ha sido registrada bajo número de operación 113-9090? Sí, acepto.</div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Producto</div>
+                                    <div class="data-item-value">credito_nomina</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Monto Crédito</div>
+                                    <div class="data-item-value">12,000</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Moneda</div>
+                                    <div class="data-item-value">MXN</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Plazo Meses</div>
+                                    <div class="data-item-value">52</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Periodicidad Pago</div>
+                                    <div class="data-item-value">catorcenal</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Tasa Interés Anual %</div>
+                                    <div class="data-item-value">42.0</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">CAT Anual %</div>
+                                    <div class="data-item-value">82.7</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Nombre Completo</div>
+                                    <div class="data-item-value">alberto antonio perez reyes</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Fecha de Nacimiento</div>
+                                    <div class="data-item-value">27 de noviembre de 1990</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Dirección</div>
+                                    <div class="data-item-value">avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Teléfono</div>
+                                    <div class="data-item-value">6461722440</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Correo</div>
+                                    <div class="data-item-value">vaquero039@gmail.com</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Empresa</div>
+                                    <div class="data-item-value">fimubac</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Banco</div>
+                                    <div class="data-item-value">bbva (bancomer)</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Código Condusef</div>
+                                    <div class="data-item-value">2408-140-004046-15-05453-1119</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value">0.78</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value no-match">✗ false</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                                <th>Severidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monto Crédito</td>
+                                <td>12,000</td>
+                                <td>10,000</td>
+                                <td><span class="severity-badge mayor">Mayor</span></td>
+                            </tr>
+                            <tr>
+                                <td>Plazo</td>
+                                <td>52 meses</td>
+                                <td>104 catorcenas</td>
+                                <td><span class="severity-badge mayor">Mayor</span></td>
+                            </tr>
+                            <tr>
+                                <td>Periodicidad Pago</td>
+                                <td>catorcenal</td>
+                                <td>catorcenas</td>
+                                <td><span class="severity-badge menor">Menor</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tasa Interés</td>
+                                <td>42.0%</td>
+                                <td>42%</td>
+                                <td><span class="severity-badge menor">Menor</span></td>
+                            </tr>
+                            <tr>
+                                <td>CAT</td>
+                                <td>82.7%</td>
+                                <td>82.7%</td>
+                                <td><span class="severity-badge coincide">Coincide</span></td>
+                            </tr>
+                            <tr>
+                                <td>Nombre Completo</td>
+                                <td>alberto antonio perez reyes</td>
+                                <td>alberto antonio perez reyes</td>
+                                <td><span class="severity-badge coincide">Coincide</span></td>
+                            </tr>
+                            <tr>
+                                <td>Dirección</td>
+                                <td>avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</td>
+                                <td>avenida chapultepec 101, pueblo chapultepec, ensenada, baja california, 22785</td>
+                                <td><span class="severity-badge coincide">Coincide</span></td>
+                            </tr>
+                            <tr>
+                                <td>Teléfono</td>
+                                <td>6461722440</td>
+                                <td>6461722440</td>
+                                <td><span class="severity-badge coincide">Coincide</span></td>
+                            </tr>
+                            <tr>
+                                <td>Correo</td>
+                                <td>vaquero039@gmail.com</td>
+                                <td>vaquero039@gmail</td>
+                                <td><span class="severity-badge menor">Menor</span></td>
+                            </tr>
+                            <tr>
+                                <td>Banco</td>
+                                <td>bbva (bancomer)</td>
+                                <td>bancometros</td>
+                                <td><span class="severity-badge mayor">Mayor</span></td>
+                            </tr>
+                            <tr>
+                                <td>CLABE</td>
+                                <td>-</td>
+                                <td>No mencionado</td>
+                                <td><span class="severity-badge no_mencionado">No Mencionado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value partial">Monto Crédito: ✗, Plazo: ✗, Periodicidad: ✓, Tasa Interés: ✓, CAT: ✓, Nombre: ✓, Dirección: ✓, Teléfono: ✓, Correo: ✓, Banco: ✗, CLABE: -</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Comentarios:</div>
+                        <div class="detail-value">Se confirmaron datos personales pero varias condiciones del crédito difieren: monto y plazo distintos, banco no coincide. Tasas y CAT sí coinciden.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1121') {
+                // Validar RFC - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1121: Validar RFC';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 95%;"></div>
+                                </div>
+                                <span class="percentage-text high">95%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">RFC</div>
+                            <div class="comparison-content">
+                                <img src="images/RFC_Verification_LAMJ010502270_20251125_132410_page-0001.jpg" alt="RFC" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">RFC</div>
+                                    <div class="data-item-value">LAMJ010502270</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">1.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1039') {
+                // Validar CLABE del cliente via BANXICO - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1039: Validar CLABE del cliente via BANXICO';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 100%;"></div>
+                                </div>
+                                <span class="percentage-text high">100%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DOCUMENTO CEP</div>
+                            <div class="comparison-content">
+                                <img src="images/documento-cep.jpg" alt="Documento CEP" style="max-width: 100%; max-height: 400px; border: 1px solid #666; background: #f9f9f9;" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmOyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmOWY5ZjkiIHN0cm9rZT0iI2RkZCIvPjx0ZXh0IHg9IjIwIiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+Q1VFTlRBIEVMRUNUUsOTTklDQSBERSBQQUdPIC0gQ0VQPC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSI2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIj5CQU5DTzogQkFWQSBCQU5DT01FUjwvdGV4dD48dGV4dCB4PSIyMCIgeT0iOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+Q1VFTlRBOiAwMTIxODAwMjc1Mzk0NTY1MDg8L3RleHQ+PHRleHQgeD0iMjAiIHk9IjEyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIj5USVRVTEFSOiBTQU5EUkEgR1VaTUFOIFBFUkVaPC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSIxNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+UkZDOiBHVVBTODEwNzAzSkQyPC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSIxODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NiI+RmVjaGEgZGUgZW1pc2nDs246IDAyLzA5LzIwMjQ8L3RleHQ+PHJlY3QgeD0iMTUiIHk9IjE1IiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjI3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2NjIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Cuenta</div>
+                                    <div class="data-item-value">012180027539456508</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Banco</div>
+                                    <div class="data-item-value">BBVA BANCOMER</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Nombre</div>
+                                    <div class="data-item-value">SANDRA GUZMAN PEREZ</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">RFC</div>
+                                    <div class="data-item-value">GUPS810703JD2</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">1.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cuenta</td>
+                                <td>012180027539456508</td>
+                                <td>012180027539456508</td>
+                            </tr>
+                            <tr>
+                                <td>Banco</td>
+                                <td>BBVA BANCOMER</td>
+                                <td>BBVA BANCOMER</td>
+                            </tr>
+                            <tr>
+                                <td>Nombre</td>
+                                <td>SANDRA GUZMAN PEREZ</td>
+                                <td>SANDRA GUZMAN PEREZ</td>
+                            </tr>
+                            <tr>
+                                <td>RFC</td>
+                                <td>GUPS810703JD2</td>
+                                <td>GUPS810703JD2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value match">Cuenta: ✓, Banco: ✓, Nombre: ✓, RFC: ✓</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1097') {
+                // Validar Fotografia Del Cliente - Imagen vs Imagen
+                modalTitle.textContent = 'Detalle Verificación - CHK-1097: Validar Fotografia Del Cliente';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 99%;"></div>
+                                </div>
+                                <span class="percentage-text high">99%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs imagen -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">INE</div>
+                            <div class="comparison-content">
+                                <img src="images/18926665_9_1116439_IDC.JPG" alt="INE" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FOTO_PERSONA</div>
+                            <div class="comparison-content">
+                                <img src="images/18926664_9_1116439_FOT.JPG" alt="Foto Persona" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">1.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Mejor Coincidencia de Similitud:</div>
+                        <div class="detail-value match">99.99%</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Umbral de Similitud:</div>
+                        <div class="detail-value">80.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Caras Objetivo Coincidentes:</div>
+                        <div class="detail-value match">1</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Caras Objetivo No Coincidentes:</div>
+                        <div class="detail-value">0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Total de Caras Objetivo:</div>
+                        <div class="detail-value">1</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Cara en Documento Detectada:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Filtro de Calidad:</div>
+                        <div class="detail-value">AUTO</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Cara en Documento Sostenido Detectada:</div>
+                        <div class="detail-value">false</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Mensaje de Cara en Documento Sostenido:</div>
+                        <div class="detail-value">null</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Resumen de Detección:</div>
+                        <div class="detail-value match">Cara #1 (COINCIDE): Similaridad: 99.99%, Confianza: 100.00%, Tamaño: 40.86% ancho x 27.78% alto, Área: 11.35%, Posición: 35.58% desde izq, 16.74% desde arriba, ✅ Cara de tamaño normal Todas las caras detectadas coinciden.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1298') {
+                // Validar Identificación Oficial Frente - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1298: Validar Identificación Oficial Frente';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 100%;"></div>
+                                </div>
+                                <span class="percentage-text high">100%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">INE</div>
+                            <div class="comparison-content">
+                                <img src="images/18926665_9_1116439_IDC.JPG" alt="INE" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Nombre</div>
+                                    <div class="data-item-value">Guadalupe Eduwiges Montoya Vazquez</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">1.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nombre</td>
+                                <td>Guadalupe Eduwiges Montoya Vazquez</td>
+                                <td>MONTOYA VAZQUEZ GUADALUPE EDUWIGES</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value match">Nombre encontrado: 'MONTOYA VAZQUEZ GUADALUPE EDUWIGES' coincide con 'Guadalupe Eduwiges Montoya Vazquez' (similitud: 1.00)</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1012') {
+                // Validacion Talones de Pago - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1012: Validacion Talones de Pago';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 100%;"></div>
+                                </div>
+                                <span class="percentage-text high">100%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:15AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">CFDI</div>
+                            <div class="comparison-content">
+                                <img src="images/CFDI_Verification_2E2EF4B5-2B45-45BB-8DE8-1AC70674425A_20251124_112725_page-0001.jpg" alt="CFDI" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Folio</div>
+                                    <div class="data-item-value">2E2EF4B5-2B45-45BB-8DE8-1AC70674425A</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">RFC Emisor</div>
+                                    <div class="data-item-value">GDF9712054NA</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">RFC Receptor</div>
+                                    <div class="data-item-value">ROMD811016519</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">1.0</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1011') {
+                // Validar Comprobante Dom - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1011: Validar Comprobante Dom';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge revision">A REVISAR</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill medium" style="width: 67%;"></div>
+                                </div>
+                                <span class="percentage-text medium">67%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">COMPROBANTE DOMICILIO</div>
+                            <div class="comparison-content">
+                                <img src="images/18926665_9_1116439_IDC.JPG" alt="Comprobante Domicilio" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Domicilio</div>
+                                    <div class="data-item-value">C Miguel Hidalgo 1560 Col Centro 84640 Arizpe, Son.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value">0.67</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value partial">revisión</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Domicilio</td>
+                                <td>C Miguel Hidalgo 1560 Col Centro 84640 Arizpe, Son.</td>
+                                <td>C MIGUEL HIDALGO 156, COL CENTRO 84640, ARIZPE, SON.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value partial">Domicilio: ⚠ Revisión necesaria</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Comentarios:</div>
+                        <div class="detail-value partial">coincide todo menos número de calle, probable error de captura necesita revisión humana</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1244') {
+                // Validar Pagare Electronico - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1244: Validar Pagare Electronico';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 96%;"></div>
+                                </div>
+                                <span class="percentage-text high">96%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">PAGARÉ ELECTRÓNICO</div>
+                            <div class="comparison-content">
+                                <img src="images/18525425_9_1096219_PAG.JPG" alt="Pagaré Electrónico" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Contiene Firma</div>
+                                    <div class="data-item-value">SI</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Monto Total</div>
+                                    <div class="data-item-value">50,129.60</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Plazo</div>
+                                    <div class="data-item-value">96</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Periodicidad</div>
+                                    <div class="data-item-value">quincenal</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Amortización</div>
+                                    <div class="data-item-value">522.2</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Fecha Primer Pago</div>
+                                    <div class="data-item-value">27/07/25</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Fecha Firma</div>
+                                    <div class="data-item-value">27/06/25</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Validar Fecha</div>
+                                    <div class="data-item-value"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">0.96</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monto Total</td>
+                                <td>50,129.60</td>
+                                <td>50,129.60</td>
+                            </tr>
+                            <tr>
+                                <td>Plazo</td>
+                                <td>96</td>
+                                <td>96</td>
+                            </tr>
+                            <tr>
+                                <td>Periodicidad</td>
+                                <td>quincenal</td>
+                                <td>quincenal</td>
+                            </tr>
+                            <tr>
+                                <td>Amortización</td>
+                                <td>522.20</td>
+                                <td>522.18</td>
+                            </tr>
+                            <tr>
+                                <td>Fecha Firma</td>
+                                <td>27/06/25</td>
+                                <td>2025-06-27</td>
+                            </tr>
+                            <tr>
+                                <td>Fecha Primer Pago</td>
+                                <td>27/07/25</td>
+                                <td>2025-07-27</td>
+                            </tr>
+                            <tr>
+                                <td>Validar Fecha</td>
+                                <td>&gt;30 días</td>
+                                <td>SI (fecha_primer_pago ≈ fecha_firma + 30 días)</td>
+                            </tr>
+                            <tr>
+                                <td>Contiene Firma</td>
+                                <td>SI</td>
+                                <td>si</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value match">Monto Total: ✓, Plazo: ✓, Periodicidad: ✓, Amortización: ✓, Fecha Firma: ✓, Fecha Primer Pago: ✓, Validar Fecha: ✓, Contiene Firma: ✓</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Comentarios:</div>
+                        <div class="detail-value">El esperado era de 522.20 cuando en el pagaré viene 522.18, posible redondeo, se pone como true. Todas las validaciones coinciden correctamente.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-1034') {
+                // Validar Carta de Liquidacion - Imagen vs Datos
+                modalTitle.textContent = 'Detalle Verificación - CHK-1034: Validar Carta de Liquidacion';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 95%;"></div>
+                                </div>
+                                <span class="percentage-text high">95%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs datos -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">CARTA DE LIQUIDACIÓN</div>
+                            <div class="comparison-content">
+                                <img src="images/17558542_CL_CARTA_DE_LIQUIDACION_page-0001.jpg" alt="Carta de Liquidación" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">DATA A VALIDAR</div>
+                            <div class="data-panel">
+                                <div class="data-item">
+                                    <div class="data-item-label">Nombre Proveedor</div>
+                                    <div class="data-item-value">PUBLISEG SAPI DE CV SOFOM ENR</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Monto a Liquidar</div>
+                                    <div class="data-item-value">7,264.80</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">Número Referencia</div>
+                                    <div class="data-item-value">00BL6746679</div>
+                                </div>
+                                <div class="data-item">
+                                    <div class="data-item-label">CLABE</div>
+                                    <div class="data-item-value">072180002844050706</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">0.95</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dato Sistema</th>
+                                <th>Dato Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nombre Proveedor</td>
+                                <td>PUBLISEG SAPI DE CV SOFOM ENR</td>
+                                <td>PUBLISEG SAPI DE CV SOFOM ENR</td>
+                            </tr>
+                            <tr>
+                                <td>Monto a Liquidar</td>
+                                <td>7,264.80</td>
+                                <td>$7,265.80</td>
+                            </tr>
+                            <tr>
+                                <td>Número Referencia</td>
+                                <td>00BL6746679</td>
+                                <td>00BL6746679</td>
+                            </tr>
+                            <tr>
+                                <td>CLABE</td>
+                                <td>072180002844050706</td>
+                                <td>072180002844050706</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="detail-row" style="margin-top: 10px;">
+                        <div class="detail-label">Resumen:</div>
+                        <div class="detail-value match">Nombre proveedor: ✓, Monto: ✓, Referencia: ✓, CLABE: ✓</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label"></div>
+                        <div class="detail-value">Monto encontrado '$7,265.80' vs esperado '7,264.80' (diferencia de $1.00). Todos los campos coinciden correctamente con una ligera variación por redondeo en el monto.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-008') {
+                // Validar Firmas INE vs pagaré - Imagen vs Imagen
+                modalTitle.textContent = 'Detalle Verificación - CHK-008: Validar Firmas INE vs pagaré';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 85%;"></div>
+                                </div>
+                                <span class="percentage-text high">85%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs imagen -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN INE</div>
+                            <div class="comparison-content">
+                                <img src="images/firma_INE.png" alt="Firma INE" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN PAGARÉ</div>
+                            <div class="comparison-content">
+                                <img src="images/firma_pagare.png" alt="Firma Pagaré" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">0.96</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Documento Base:</div>
+                        <div class="detail-value">INE</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Documento a Comparar:</div>
+                        <div class="detail-value">Pagaré</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Comentarios:</div>
+                        <div class="detail-value">La estructura general y la inclinación coinciden; se observan rasgos similares en la forma de los trazos ascendentes y bucles. El ritmo y la presión son consistentes con la base, y las líneas cruzadas mantienen posición y proporción comparables.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-2001') {
+                // Validar Firmas INE vs doc - Imagen vs Imagen
+                modalTitle.textContent = 'Detalle Verificación - CHK-2001: Validar Firmas INE vs doc';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge rechazado">RECHAZADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill low" style="width: 83%;"></div>
+                                </div>
+                                <span class="percentage-text low">83%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs imagen -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN INE</div>
+                            <div class="comparison-content">
+                                <img src="images/firma_INE_2.png" alt="Firma INE" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN DOC</div>
+                            <div class="comparison-content">
+                                <img src="images/firma_doc.png" alt="Firma Doc" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value">0.96</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value no-match">✗ false</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Documento Base:</div>
+                        <div class="detail-value">INE</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Documento a Comparar:</div>
+                        <div class="detail-value">doc</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Comentarios:</div>
+                        <div class="detail-value no-match">Estructura general distinta: la firma base es más angulada, con trazos horizontales dobles y base elevada; la candidata muestra un bucle inicial redondo y mayor compactación. No coinciden las proporciones, la dirección del trazo ni los enlaces entre caracteres. Diferencias notables en presión y secuencia de ejecución.</div>
+                    </div>
+                `;
+            } else if (id === 'CHK-3732') {
+                // Validar Calculo De Capacidad De Pago - Solo imagen
+                modalTitle.textContent = 'Detalle Verificación - CHK-3732: Validar Calculo De Capacidad De Pago';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 80%;"></div>
+                                </div>
+                                <span class="percentage-text high">80%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Imagen única -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel" style="flex: 1;">
+                            <div class="comparison-header">RECIBO DE NÓMINA</div>
+                            <div class="comparison-content">
+                                <img src="images/recibo_nomina.png" alt="Recibo de Nómina" style="max-width: 100%; max-height: 400px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Método Confianza:</div>
+                        <div class="detail-value match">0.8</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Validación:</div>
+                        <div class="detail-value match">✓ true</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Total Percepciones:</div>
+                        <div class="detail-value">6,536.65</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Total Deducciones:</div>
+                        <div class="detail-value">3,008.63</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Porcentaje:</div>
+                        <div class="detail-value">46%</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Regla de Negocio:</div>
+                        <div class="detail-value">&gt;30%</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Cálculo:</div>
+                        <div class="detail-value">3,008.63 / 6,536.65 = 0.4603 x 100 = 46.03 %</div>
+                    </div>
+                `;
+            } else {
+                // Vista por defecto (imagen vs imagen) - CHK-006
+                modalTitle.textContent = 'Detalle Verificación - CHK-006: Validar Firma INE vs Firma Solicitud';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge revision">REVISIÓN</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill medium" style="width: 65%;"></div>
+                                </div>
+                                <span class="percentage-text medium">65%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">Claude Vision v4.5</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparación imagen vs imagen -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN INE</div>
+                            <div class="comparison-content">
+                                <div style="text-align: center;">
+                                    <div class="img-placeholder">[ Imagen de firma INE ]</div>
+                                    <div style="margin-top: 8px; font-size: 9px; color: #888;">INE_10814_frente.jpg</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comparison-panel">
+                            <div class="comparison-header">FIRMA EN SOLICITUD</div>
+                            <div class="comparison-content">
+                                <div style="text-align: center;">
+                                    <div class="img-placeholder">[ Imagen firma Solicitud ]</div>
+                                    <div style="margin-top: 8px; font-size: 9px; color: #888;">SOL_10814_firma.jpg</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Similitud de trazos:</div>
+                        <div class="detail-value partial">68% - Parcialmente similar</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Inclinación de firma:</div>
+                        <div class="detail-value match">✓ Coincide</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Proporción largo/alto:</div>
+                        <div class="detail-value match">✓ Coincide</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Presión de trazo:</div>
+                        <div class="detail-value no-match">✗ Diferencia detectada</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Rúbrica identificada:</div>
+                        <div class="detail-value partial">Parcialmente visible</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Observaciones IA:</div>
+                        <div class="detail-value">La firma en la solicitud presenta menor presión en los trazos finales. Certeza inferior al 70%, se requiere revisión manual por mesa de control.</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modalDetalle').classList.add('active');
+        }
+
+        // Cerrar modal Detalle
+        function closeDetalle() {
+            document.getElementById('modalDetalle').classList.remove('active');
+        }
+
+        // Abrir modal Resumen
+        function openResumen() {
+            document.getElementById('modalResumen').classList.add('active');
+        }
+
+        // Cerrar modal Resumen
+        function closeResumen() {
+            document.getElementById('modalResumen').classList.remove('active');
+        }
+
+        // Cerrar con Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeResumen();
+                closeDetalle();
+                closeRevisionIA();
+            }
+        });
+
+        // Cerrar al hacer clic fuera
+        document.getElementById('modalRevisionIA').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRevisionIA();
+            }
+        });
+
+        document.getElementById('modalDetalle').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDetalle();
+            }
+        });
+
+        document.getElementById('modalResumen').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeResumen();
+            }
+        });
+
+        // Toggle resumen item (minimizar/expandir)
+        function toggleResumenItem(button) {
+            const resumenItem = button.closest('.resumen-item');
+            const resumenBody = resumenItem.querySelector('.resumen-item-body');
+            
+            if (resumenBody.style.display === 'none') {
+                resumenBody.style.display = 'block';
+                button.textContent = '▼';
+            } else {
+                resumenBody.style.display = 'none';
+                button.textContent = '▶';
+            }
+        }
+    </script>
+</body>
+</html>
