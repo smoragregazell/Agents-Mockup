@@ -956,7 +956,210 @@
             font-size: 10px;
             color: #888;
         }
+
+        /* Estilos para el modal de estadísticas avanzadas */
+        .modal-estadisticas {
+            background-color: #1a1a1a;
+            border: 2px solid #666;
+            width: 95%;
+            max-width: 1400px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .estadisticas-header {
+            background-color: #333;
+            padding: 15px 20px;
+            border-bottom: 2px solid #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .estadisticas-filters {
+            background-color: #2a2a2a;
+            padding: 15px 20px;
+            border-bottom: 1px solid #555;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .estadisticas-panel {
+            background-color: #2e2e2e;
+            padding: 8px 15px;
+            border-bottom: 1px solid #555;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .estadistica-card {
+            background-color: #3a3a3a;
+            border: 1px solid #555;
+            border-radius: 3px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .estadistica-label {
+            color: #aaa;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .estadistica-value {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .estadistica-value.fraude {
+            color: #ff4444;
+        }
+
+        .estadistica-value.total {
+            color: #4CAF50;
+        }
+
+        .estadistica-value.porcentaje {
+            color: #ff9900;
+        }
+
+        .estadistica-subtext {
+            color: #888;
+            font-size: 8px;
+            font-style: italic;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 11px;
+            color: #ccc;
+            white-space: nowrap;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            background-color: #3a3a3a;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 6px 10px;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #d97b00;
+        }
+
+        .estadisticas-body {
+            flex: 1;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #mapaCalor {
+            width: 100%;
+            height: 100%;
+            min-height: 600px;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            z-index: 1000;
+        }
+
+        .legend-title {
+            font-size: 11px;
+            font-weight: bold;
+            color: #ff9900;
+            margin-bottom: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+            font-size: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 12px;
+            border: 1px solid #666;
+        }
+
+        /* Estilos para marcadores personalizados */
+        .custom-marker {
+            background: transparent;
+            border: none;
+        }
+
+        .convenio-marker {
+            z-index: 600;
+        }
+
+        .financiera-marker {
+            z-index: 700;
+        }
+
+        .vendedor-marker {
+            z-index: 650;
+        }
+
+        .alerta-marker {
+            z-index: 800;
+        }
+
+        .perdida-marker {
+            z-index: 850;
+        }
+
+        /* Tooltip de conteo */
+        .conteo-tooltip .leaflet-popup-content-wrapper {
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .conteo-tooltip .leaflet-popup-content {
+            margin: 0;
+        }
+
+        .conteo-tooltip .leaflet-popup-tip {
+            background: rgba(0,0,0,0.7);
+        }
     </style>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet.heat plugin -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 </head>
 <body>
     <!-- Header -->
@@ -1502,6 +1705,22 @@
                             </td>
                             <td><button class="btn-detalle" onclick="openDetalle('CHK-3732')">Ver</button></td>
                         </tr>
+                        <tr>
+                            <td>CHK-1213</td>
+                            <td><span class="ia-indicator verified"></span>Validar Geo Localizacion</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>02/09/2024 10:16AM</td>
+                            <td><span class="result-badge aprobado">APROBADO</span></td>
+                            <td>
+                                <div class="percentage-bar">
+                                    <div class="percentage-track">
+                                        <div class="percentage-fill high" style="width: 90%;"></div>
+                                    </div>
+                                    <span class="percentage-text high">90%</span>
+                                </div>
+                            </td>
+                            <td><button class="btn-detalle" onclick="openDetalle('CHK-1213')">Ver</button></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -1818,6 +2037,114 @@
             </div>
             <div class="modal-footer">
                 <button class="btn" onclick="closeResumen()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL: ESTADÍSTICAS AVANZADAS (Mapa de Calor)
+         ======================================== -->
+    <div class="modal-overlay" id="modalEstadisticas">
+        <div class="modal-estadisticas">
+            <div class="estadisticas-header">
+                <span class="modal-title">Estadísticas Avanzadas - Mapa de Calor de Geolocalizaciones</span>
+                <button class="modal-close" onclick="closeEstadisticas()">X</button>
+            </div>
+            
+            <div class="estadisticas-filters">
+                <div class="filter-group">
+                    <label>Filtrar por:</label>
+                </div>
+                <div class="filter-group">
+                    <label>Estado:</label>
+                    <select id="filtroEstado" onchange="aplicarFiltros()">
+                        <option value="">Todos</option>
+                        <option value="Jalisco" selected>Jalisco</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Convenio:</label>
+                    <select id="filtroConvenio" onchange="aplicarFiltros()">
+                        <option value="">Todos</option>
+                        <option value="convenio1">Convenio Principal</option>
+                        <option value="convenio2">SEP</option>
+                        <option value="convenio3">IMSS</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Vendedor:</label>
+                    <select id="filtroVendedor" onchange="aplicarFiltros()">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Persona:</label>
+                    <select id="filtroPersona" onchange="aplicarFiltros()">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Panel de Estadísticas Generales -->
+            <div class="estadisticas-panel" id="estadisticasPanel">
+                <div class="estadistica-card">
+                    <div class="estadistica-label">Total de Firmas</div>
+                    <div class="estadistica-value total" id="statTotalFirmas">-</div>
+                    <div class="estadistica-subtext" id="statTotalFirmasSub">en el área visible</div>
+                </div>
+                <div class="estadistica-card">
+                    <div class="estadistica-label">Alertas de Riesgo</div>
+                    <div class="estadistica-value fraude" id="statTotalFraudes">-</div>
+                    <div class="estadistica-subtext" id="statTotalFraudesSub">detectadas</div>
+                </div>
+                <div class="estadistica-card">
+                    <div class="estadistica-label">Créditos Perdidos</div>
+                    <div class="estadistica-value fraude" id="statTotalPerdidas">-</div>
+                    <div class="estadistica-subtext" id="statTotalPerdidasSub">declarados</div>
+                </div>
+                <div class="estadistica-card">
+                    <div class="estadistica-label">% Tasa de Alerta</div>
+                    <div class="estadistica-value porcentaje" id="statTasaFraude">-</div>
+                    <div class="estadistica-subtext">del total de créditos</div>
+                </div>
+                <div class="estadistica-card" id="statVendedorCard" style="display: none;">
+                    <div class="estadistica-label">Firmas del Vendedor</div>
+                    <div class="estadistica-value total" id="statFirmasVendedor">-</div>
+                    <div class="estadistica-subtext" id="statFirmasVendedorSub">vendedor seleccionado</div>
+                </div>
+                <div class="estadistica-card" id="statVendedorFraudeCard" style="display: none;">
+                    <div class="estadistica-label">Alertas del Vendedor</div>
+                    <div class="estadistica-value fraude" id="statFraudesVendedor">-</div>
+                    <div class="estadistica-subtext">del vendedor seleccionado</div>
+                </div>
+                <div class="estadistica-card" id="statVendedorPerdidaCard" style="display: none;">
+                    <div class="estadistica-label">Pérdidas del Vendedor</div>
+                    <div class="estadistica-value fraude" id="statPerdidasVendedor">-</div>
+                    <div class="estadistica-subtext">del vendedor seleccionado</div>
+                </div>
+            </div>
+
+            <div class="estadisticas-body">
+                <div id="mapaCalor"></div>
+                <div class="map-legend">
+                    <div class="legend-title">Densidad de Firmas</div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(0,0,255,0.3);"></div>
+                        <span>Baja</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(0,255,0,0.5);"></div>
+                        <span>Media</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(255,255,0,0.7);"></div>
+                        <span>Alta</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(255,0,0,0.9);"></div>
+                        <span>Muy Alta</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -3089,6 +3416,106 @@
                         <div class="detail-value">3,008.63 / 6,536.65 = 0.4603 x 100 = 46.03 %</div>
                     </div>
                 `;
+            } else if (id === 'CHK-1213') {
+                // Validar geo localizacion - Mapa
+                modalTitle.textContent = 'Detalle Verificación - CHK-1213: Validar geo localizacion';
+                modalBody.innerHTML = `
+                    <!-- Info del resultado -->
+                    <div class="info-bar">
+                        <div class="info-item">
+                            <span class="info-label">Revisión IA:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Revisión Usuario:</span>
+                            <span class="result-badge aprobado">APROBADO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Certeza:</span>
+                            <div class="percentage-bar">
+                                <div class="percentage-track">
+                                    <div class="percentage-fill high" style="width: 90%;"></div>
+                                </div>
+                                <span class="percentage-text high">90%</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha Análisis:</span>
+                            <span class="info-value">02/09/2024 10:16AM</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Modelo IA:</span>
+                            <span class="info-value">ZellAgents</span>
+                        </div>
+                    </div>
+
+                    <!-- Mapa de geolocalización -->
+                    <div class="comparison-area">
+                        <div class="comparison-panel" style="flex: 1;">
+                            <div class="comparison-header">MAPA DE GEOLOCALIZACIÓN</div>
+                            <div class="comparison-content">
+                                <img src="images/mapa.png" alt="Mapa de Geolocalización" style="max-width: 100%; max-height: 500px; border: 1px solid #666;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Análisis detallado -->
+                    <div class="detail-section-title">Análisis Detallado de IA</div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Estado:</div>
+                        <div class="detail-value match">✓ Aprobado</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Distancia Firma - Convenio:</div>
+                        <div class="detail-value match">79.81 metros</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Distancia Firma - Financiera:</div>
+                        <div class="detail-value">6.4 km</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Distancia Firma - Vendedor:</div>
+                        <div class="detail-value">4.4 km</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Distancia Firma - Persona:</div>
+                        <div class="detail-value">11.5 km</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Umbral Máximo:</div>
+                        <div class="detail-value">500 metros</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Canal Esperado:</div>
+                        <div class="detail-value match">convenio</div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <!-- Resumen -->
+                    <div class="detail-section-title">Resumen del Análisis</div>
+                    <div class="detail-row" style="flex-direction: column; align-items: flex-start;">
+                        <div class="detail-label" style="margin-bottom: 10px;">Evaluación:</div>
+                        <div class="detail-value" style="text-align: left; line-height: 1.6;">
+                            La firma se realizó a 80 metros del punto de convenio, dentro del umbral permitido de 500 metros. 
+                            Esta distancia confirma que la operación se ejecutó en el entorno esperado según el canal 'convenio'. 
+                            Las demás ubicaciones (financiera, vendedor y persona) se encuentran a distancias mayores, lo cual 
+                            es consistente con el punto de origen de la operación. No se detectaron anomalías geográficas en 
+                            los datos, validando la coherencia del registro de geolocalización.
+                        </div>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn" onclick="openEstadisticasAvanzadas()" style="background-color: #d97b00; padding: 10px 20px; font-size: 12px;">
+                            Ver Estadísticas Avanzadas
+                        </button>
+                    </div>
+                `;
             } else {
                 // Vista por defecto (imagen vs imagen) - CHK-006
                 modalTitle.textContent = 'Detalle Verificación - CHK-006: Validar Firma INE vs Firma Solicitud';
@@ -3200,6 +3627,7 @@
                 closeResumen();
                 closeDetalle();
                 closeRevisionIA();
+                closeEstadisticas();
             }
         });
 
@@ -3235,6 +3663,499 @@
                 button.textContent = '▶';
             }
         }
+
+        // ========================================
+        // MÓDULO: ESTADÍSTICAS AVANZADAS - MAPA DE CALOR
+        // ========================================
+        
+        // Variables globales para el mapa
+        let mapaCalor = null;
+        let heatLayer = null;
+        let todosLosPuntos = [];
+        let datosGeoLocalizacion = null;
+        let marcadoresReferencia = [];
+        let marcadoresAlertas = [];
+        let marcadoresPerdidas = [];
+
+        // Crear iconos personalizados para diferentes tipos de puntos
+        const iconConvenio = L.divIcon({
+            className: 'custom-marker convenio-marker',
+            html: '<div style="background-color: #2196F3; width: 25px; height: 25px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.4);"></div>',
+            iconSize: [25, 25],
+            iconAnchor: [12, 12]
+        });
+
+        const iconFinanciera = L.divIcon({
+            className: 'custom-marker financiera-marker',
+            html: '<div style="background-color: #FF5722; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 12px;">💰</div>',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+        });
+
+        const iconVendedor = L.divIcon({
+            className: 'custom-marker vendedor-marker',
+            html: '<div style="background-color: #4CAF50; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 14px;">👤</div>',
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+        });
+
+        // Icono para alertas (solo emoji "!")
+        function getIconAlerta(severidad) {
+            let color;
+            switch(severidad) {
+                case 'crítica':
+                    color = '#FF0000';
+                    break;
+                case 'alta':
+                    color = '#FF4444';
+                    break;
+                case 'media':
+                    color = '#FF8800';
+                    break;
+                default:
+                    color = '#FFAA00';
+            }
+            
+            return L.divIcon({
+                className: 'custom-marker alerta-marker',
+                html: `<div style="background-color: ${color}; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 10px rgba(255,0,0,0.6); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 18px;">!</div>`,
+                iconSize: [28, 28],
+                iconAnchor: [14, 14]
+            });
+        }
+
+        // Icono para créditos perdidos
+        const iconPerdida = L.divIcon({
+            className: 'custom-marker perdida-marker',
+            html: '<div style="background-color: #8B0000; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 10px rgba(139,0,0,0.8); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 16px;">✕</div>',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+        });
+
+        // Cargar datos del archivo JSON
+        async function cargarDatosGeolocalizacion() {
+            try {
+                console.log('Intentando cargar datos-geolocalizacion.json...');
+                const response = await fetch('datos-geolocalizacion.json', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    cache: 'no-cache'
+                });
+                
+                console.log('Respuesta recibida:', response.status, response.statusText);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                datosGeoLocalizacion = await response.json();
+                console.log('Datos cargados correctamente:', datosGeoLocalizacion);
+                
+                // Validar estructura de datos
+                if (!datosGeoLocalizacion.firmas || !Array.isArray(datosGeoLocalizacion.firmas)) {
+                    throw new Error('El archivo JSON no tiene la estructura esperada (falta array "firmas")');
+                }
+                
+                // Convertir firmas a formato para el mapa
+                todosLosPuntos = datosGeoLocalizacion.firmas.map(firma => ({
+                    lat: firma.lat,
+                    lng: firma.lng,
+                    convenio: firma.id_convenio,
+                    vendedor: firma.id_vendedor,
+                    id_solicitud: firma.id_solicitud,
+                    intensidad: firma.intensidad || 0.8
+                }));
+                
+                console.log(`Total de puntos cargados: ${todosLosPuntos.length}`);
+                return datosGeoLocalizacion;
+            } catch (error) {
+                console.error('Error detallado al cargar datos:', error);
+                console.error('Tipo de error:', error.name);
+                console.error('Mensaje:', error.message);
+                console.error('Stack:', error.stack);
+                
+                // Mensaje más específico según el tipo de error
+                let mensajeError = 'Error al cargar los datos de geolocalización.\n\n';
+                
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    mensajeError += 'Posibles causas:\n';
+                    mensajeError += '1. El archivo se está abriendo directamente (file://) - usa un servidor local\n';
+                    mensajeError += '2. Problemas de CORS - verifica que el archivo esté en la misma carpeta\n';
+                    mensajeError += '3. El servidor no permite acceso al archivo\n\n';
+                    mensajeError += 'Solución: Abre el HTML usando un servidor local (ej: Live Server, Python http.server, etc.)';
+                } else if (error.message.includes('JSON')) {
+                    mensajeError += 'El archivo JSON tiene un formato inválido.';
+                } else {
+                    mensajeError += `Error: ${error.message}`;
+                }
+                
+                alert(mensajeError);
+                return null;
+            }
+        }
+
+        // Poblar filtros dinámicamente desde los datos
+        function poblarFiltros(datos) {
+            if (!datos) return;
+            
+            // Poblar filtro de convenios con nombres desde los datos
+            const filtroConvenio = document.getElementById('filtroConvenio');
+            filtroConvenio.innerHTML = '<option value="">Todos</option>';
+            datos.puntos_referencia.convenios.forEach(convenio => {
+                const option = document.createElement('option');
+                option.value = convenio.id;
+                option.textContent = convenio.nombre;
+                filtroConvenio.appendChild(option);
+            });
+            
+            // Poblar filtro de vendedores
+            const filtroVendedor = document.getElementById('filtroVendedor');
+            const vendedores = [...new Set(datos.firmas.map(f => f.id_vendedor))].sort((a, b) => a - b);
+            
+            filtroVendedor.innerHTML = '<option value="">Todos</option>';
+            vendedores.forEach(v => {
+                const option = document.createElement('option');
+                option.value = v;
+                option.textContent = `Vendedor ${v}`;
+                filtroVendedor.appendChild(option);
+            });
+        }
+
+        // Calcular y actualizar estadísticas
+        function actualizarEstadisticas() {
+            if (!datosGeoLocalizacion) return;
+            
+            const filtroConvenio = document.getElementById('filtroConvenio')?.value || '';
+            const filtroVendedor = document.getElementById('filtroVendedor')?.value || '';
+            
+            // Filtrar firmas según filtros activos
+            let firmasFiltradas = datosGeoLocalizacion.firmas;
+            if (filtroConvenio) {
+                firmasFiltradas = firmasFiltradas.filter(f => f.id_convenio === filtroConvenio);
+            }
+            if (filtroVendedor) {
+                firmasFiltradas = firmasFiltradas.filter(f => f.id_vendedor === parseInt(filtroVendedor));
+            }
+            
+            // Obtener alertas filtradas
+            let alertasFiltradas = datosGeoLocalizacion.alertas || [];
+            if (filtroConvenio) {
+                alertasFiltradas = alertasFiltradas.filter(f => f.id_convenio === filtroConvenio);
+            }
+            if (filtroVendedor) {
+                alertasFiltradas = alertasFiltradas.filter(f => f.id_vendedor === parseInt(filtroVendedor));
+            }
+            
+            // Obtener créditos perdidos filtrados
+            let perdidasFiltradas = datosGeoLocalizacion.creditos_perdidos || [];
+            if (filtroConvenio) {
+                perdidasFiltradas = perdidasFiltradas.filter(f => f.id_convenio === filtroConvenio);
+            }
+            if (filtroVendedor) {
+                perdidasFiltradas = perdidasFiltradas.filter(f => f.id_vendedor === parseInt(filtroVendedor));
+            }
+            
+            // Calcular estadísticas
+            const totalFirmas = firmasFiltradas.length;
+            const totalAlertas = alertasFiltradas.length;
+            const totalPerdidas = perdidasFiltradas.length;
+            const tasaAlerta = totalFirmas > 0 ? ((totalAlertas / totalFirmas) * 100).toFixed(2) : 0;
+            
+            // Actualizar UI - Estadísticas generales
+            document.getElementById('statTotalFirmas').textContent = totalFirmas;
+            document.getElementById('statTotalFirmasSub').textContent = filtroVendedor ? 'del vendedor seleccionado' : 'en total';
+            
+            document.getElementById('statTotalFraudes').textContent = totalAlertas;
+            document.getElementById('statTotalFraudesSub').textContent = filtroVendedor ? 'del vendedor' : 'en total';
+            
+            document.getElementById('statTasaFraude').textContent = tasaAlerta + '%';
+            
+            // Mostrar/ocultar y actualizar estadísticas del vendedor
+            if (filtroVendedor) {
+                const firmasVendedor = datosGeoLocalizacion.firmas.filter(f => f.id_vendedor === parseInt(filtroVendedor));
+                const alertasVendedor = (datosGeoLocalizacion.alertas || []).filter(f => f.id_vendedor === parseInt(filtroVendedor));
+                const perdidasVendedor = (datosGeoLocalizacion.creditos_perdidos || []).filter(f => f.id_vendedor === parseInt(filtroVendedor));
+                
+                document.getElementById('statVendedorCard').style.display = 'block';
+                document.getElementById('statVendedorFraudeCard').style.display = 'block';
+                
+                document.getElementById('statFirmasVendedor').textContent = firmasVendedor.length;
+                document.getElementById('statFraudesVendedor').textContent = alertasVendedor.length;
+                document.getElementById('statPerdidasVendedor').textContent = perdidasVendedor.length;
+                
+                document.getElementById('statVendedorPerdidaCard').style.display = 'block';
+            } else {
+                document.getElementById('statVendedorCard').style.display = 'none';
+                document.getElementById('statVendedorFraudeCard').style.display = 'none';
+                document.getElementById('statVendedorPerdidaCard').style.display = 'none';
+            }
+            
+            // Actualizar estadísticas de pérdidas
+            document.getElementById('statTotalPerdidas').textContent = totalPerdidas;
+            document.getElementById('statTotalPerdidasSub').textContent = filtroVendedor ? 'del vendedor' : 'en total';
+        }
+
+        // Abrir modal de estadísticas avanzadas
+        async function openEstadisticasAvanzadas() {
+            const modal = document.getElementById('modalEstadisticas');
+            modal.classList.add('active');
+            
+            // Cargar datos si no se han cargado
+            if (!datosGeoLocalizacion) {
+                const datos = await cargarDatosGeolocalizacion();
+                if (!datos) {
+                    // Si no se pudieron cargar los datos, cerrar el modal y salir
+                    console.error('No se pudieron cargar los datos, cerrando modal');
+                    modal.classList.remove('active');
+                    return;
+                }
+                poblarFiltros(datos);
+                // Actualizar estadísticas iniciales después de cargar datos
+                setTimeout(() => actualizarEstadisticas(), 150);
+            } else {
+                // Si los datos ya están cargados, actualizar estadísticas
+                actualizarEstadisticas();
+            }
+            
+            // Inicializar mapa si no existe
+            if (!mapaCalor) {
+                setTimeout(() => {
+                    inicializarMapa();
+                }, 100);
+            } else {
+                // Si el mapa ya existe, asegurarse de que esté visible
+                mapaCalor.invalidateSize();
+            }
+        }
+
+        // Cerrar modal de estadísticas avanzadas
+        function closeEstadisticas() {
+            document.getElementById('modalEstadisticas').classList.remove('active');
+        }
+
+        // Inicializar el mapa con Leaflet
+        function inicializarMapa() {
+            if (!datosGeoLocalizacion || todosLosPuntos.length === 0) {
+                console.error('No hay datos para mostrar en el mapa');
+                return;
+            }
+            
+            // Calcular centro del mapa basado en los datos
+            const primerConvenio = datosGeoLocalizacion.puntos_referencia.convenios[0];
+            const centroLat = primerConvenio.lat;
+            const centroLng = primerConvenio.lng;
+            
+            // Crear mapa centrado en Guadalajara
+            mapaCalor = L.map('mapaCalor').setView([centroLat, centroLng], 12);
+            
+            // Agregar capa de tiles (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(mapaCalor);
+            
+            // Limpiar marcadores anteriores
+            marcadoresReferencia.forEach(m => mapaCalor.removeLayer(m));
+            marcadoresReferencia = [];
+            marcadoresAlertas.forEach(m => mapaCalor.removeLayer(m));
+            marcadoresAlertas = [];
+            marcadoresPerdidas.forEach(m => mapaCalor.removeLayer(m));
+            marcadoresPerdidas = [];
+            
+            // Agregar marcadores para convenios
+            datosGeoLocalizacion.puntos_referencia.convenios.forEach(convenio => {
+                const marker = L.marker([convenio.lat, convenio.lng], { icon: iconConvenio })
+                    .addTo(mapaCalor)
+                    .bindPopup(`<b style="color: #2196F3;">📍 ${convenio.nombre}</b><br>Convenio: ${convenio.id}`);
+                marcadoresReferencia.push(marker);
+            });
+            
+            // Agregar marcadores para dirección financiera
+            datosGeoLocalizacion.puntos_referencia.direcciones
+                .filter(d => d.tipo === 'financiera')
+                .forEach(direccion => {
+                    const marker = L.marker([direccion.lat, direccion.lng], { icon: iconFinanciera })
+                        .addTo(mapaCalor)
+                        .bindPopup(`<b style="color: #FF5722;">💰 Dirección Financiera</b><br>ID: ${direccion.id}<br>${direccion.nombre}`);
+                    marcadoresReferencia.push(marker);
+                });
+            
+            // Agregar marcadores para direcciones de vendedores
+            datosGeoLocalizacion.puntos_referencia.direcciones
+                .filter(d => d.tipo === 'vendedor')
+                .forEach(direccion => {
+                    const marker = L.marker([direccion.lat, direccion.lng], { icon: iconVendedor })
+                        .addTo(mapaCalor)
+                        .bindPopup(`<b style="color: #4CAF50;">👤 Vendedor</b><br>ID: ${direccion.id}<br>${direccion.nombre}`);
+                    marcadoresReferencia.push(marker);
+                });
+            
+            // Agregar marcadores para alertas
+            if (datosGeoLocalizacion.alertas && datosGeoLocalizacion.alertas.length > 0) {
+                datosGeoLocalizacion.alertas.forEach(alerta => {
+                    const icono = getIconAlerta(alerta.severidad);
+                    const popupContent = `
+                        <div style="max-width: 300px;">
+                            <b style="color: #ff4444; font-size: 14px;">⚠️ ALERTA DE RIESGO</b><br>
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <b>ID Crédito:</b> ${alerta.id_credito}<br>
+                            <b>ID Solicitud:</b> ${alerta.id_solicitud}<br>
+                            <b>ID Persona:</b> ${alerta.id_persona}<br>
+                            <b>Vendedor:</b> ${alerta.id_vendedor}<br>
+                            <b>Convenio:</b> ${alerta.id_convenio}<br>
+                            <b>Severidad:</b> <span style="color: ${alerta.severidad === 'crítica' ? '#FF0000' : alerta.severidad === 'alta' ? '#FF4444' : '#FF8800'}; font-weight: bold;">${alerta.severidad.toUpperCase()}</span><br>
+                            <b>Distancia del convenio:</b> ${alerta.distancia_convenio_metros.toLocaleString()} m<br>
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <b style="color: #ffaa00;">Razón:</b><br>
+                            <div style="font-size: 11px; color: #ccc; margin-top: 5px;">${alerta.razon}</div>
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <div style="font-size: 10px; color: #888;">Detectado: ${new Date(alerta.fecha_deteccion).toLocaleDateString('es-MX')}</div>
+                        </div>
+                    `;
+                    const marker = L.marker([alerta.coordenadas_firma.lat, alerta.coordenadas_firma.lng], { icon: icono })
+                        .addTo(mapaCalor)
+                        .bindPopup(popupContent);
+                    marcadoresAlertas.push(marker);
+                });
+            }
+            
+            // Agregar marcadores para créditos perdidos
+            if (datosGeoLocalizacion.creditos_perdidos && datosGeoLocalizacion.creditos_perdidos.length > 0) {
+                datosGeoLocalizacion.creditos_perdidos.forEach(perdida => {
+                    const alertaRelacionada = datosGeoLocalizacion.alertas?.find(a => a.id_credito === perdida.relacionado_con_alerta);
+                    const popupContent = `
+                        <div style="max-width: 320px;">
+                            <b style="color: #8B0000; font-size: 14px;">✕ CRÉDITO PERDIDO</b><br>
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <b>ID Crédito:</b> ${perdida.id_credito}<br>
+                            <b>ID Solicitud:</b> ${perdida.id_solicitud}<br>
+                            <b>ID Persona:</b> ${perdida.id_persona}<br>
+                            <b>Vendedor:</b> ${perdida.id_vendedor}<br>
+                            <b>Convenio:</b> ${perdida.id_convenio}<br>
+                            <b>Monto Perdido:</b> <span style="color: #ff4444; font-weight: bold;">$${perdida.monto_perdido.toLocaleString()}</span><br>
+                            <b>Estado:</b> <span style="color: #8B0000; font-weight: bold;">${perdida.estado.toUpperCase().replace('_', ' ')}</span><br>
+                            ${alertaRelacionada ? `<b>Alerta Relacionada:</b> ${alertaRelacionada.id_credito} (${alertaRelacionada.severidad})<br>` : ''}
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <b style="color: #ff4444;">Razón de Pérdida:</b><br>
+                            <div style="font-size: 11px; color: #ccc; margin-top: 5px;">${perdida.razon_perdida}</div>
+                            <hr style="margin: 8px 0; border-color: #555;">
+                            <div style="font-size: 10px; color: #888;">Declarado: ${new Date(perdida.fecha_declaracion_perdida).toLocaleDateString('es-MX')}</div>
+                        </div>
+                    `;
+                    const marker = L.marker([perdida.coordenadas_firma.lat, perdida.coordenadas_firma.lng], { icon: iconPerdida })
+                        .addTo(mapaCalor)
+                        .bindPopup(popupContent);
+                    marcadoresPerdidas.push(marker);
+                });
+            }
+            
+            // Agregar evento de mouse para mostrar conteo en área
+            mapaCalor.on('mousemove', mostrarConteoArea);
+            mapaCalor.on('mouseout', ocultarConteoArea);
+            
+            // Actualizar estadísticas iniciales
+            actualizarEstadisticas();
+            
+            // Aplicar filtros iniciales
+            aplicarFiltros();
+        }
+
+        // Variables para tooltip de conteo
+        let tooltipConteo = null;
+
+        // Mostrar conteo de puntos en el área del mouse
+        function mostrarConteoArea(e) {
+            if (!mapaCalor || !heatLayer) return;
+            
+            const bounds = mapaCalor.getBounds();
+            const puntosVisibles = todosLosPuntos.filter(p => {
+                const puntoLat = p.lat;
+                const puntoLng = p.lng;
+                return bounds.contains([puntoLat, puntoLng]);
+            });
+            
+            const filtroConvenio = document.getElementById('filtroConvenio').value;
+            const filtroVendedor = document.getElementById('filtroVendedor').value;
+            
+            let puntosFiltrados = puntosVisibles;
+            if (filtroConvenio) {
+                puntosFiltrados = puntosFiltrados.filter(p => p.convenio === filtroConvenio);
+            }
+            if (filtroVendedor) {
+                puntosFiltrados = puntosFiltrados.filter(p => p.vendedor === parseInt(filtroVendedor));
+            }
+            
+            if (!tooltipConteo) {
+                tooltipConteo = L.popup({ closeOnClick: false, closeButton: false, className: 'conteo-tooltip' });
+            }
+            
+            tooltipConteo.setLatLng(e.latlng)
+                .setContent(`<div style="font-weight: bold; color: #fff; background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 5px;">Puntos visibles: ${puntosFiltrados.length}</div>`)
+                .openOn(mapaCalor);
+        }
+
+        // Ocultar tooltip de conteo
+        function ocultarConteoArea() {
+            if (tooltipConteo) {
+                mapaCalor.closePopup(tooltipConteo);
+            }
+        }
+
+        // Aplicar filtros al mapa de calor
+        function aplicarFiltros() {
+            if (!mapaCalor || todosLosPuntos.length === 0) return;
+            
+            // Obtener valores de filtros
+            const filtroConvenio = document.getElementById('filtroConvenio').value;
+            const filtroVendedor = document.getElementById('filtroVendedor').value;
+            
+            // Filtrar puntos según los filtros
+            let puntosFiltrados = todosLosPuntos;
+            
+            if (filtroConvenio) {
+                puntosFiltrados = puntosFiltrados.filter(p => p.convenio === filtroConvenio);
+            }
+            
+            if (filtroVendedor) {
+                puntosFiltrados = puntosFiltrados.filter(p => p.vendedor === parseInt(filtroVendedor));
+            }
+            
+            // Convertir puntos a formato [lat, lng, intensidad] para Leaflet.heat
+            const puntosHeat = puntosFiltrados.map(p => [p.lat, p.lng, p.intensidad]);
+            
+            // Eliminar layer anterior si existe
+            if (heatLayer) {
+                mapaCalor.removeLayer(heatLayer);
+            }
+            
+            // Crear nuevo heat layer
+            if (puntosHeat.length > 0) {
+                heatLayer = L.heatLayer(puntosHeat, {
+                    radius: 25,
+                    blur: 15,
+                    maxZoom: 17,
+                    max: 1.0,
+                    gradient: {
+                        0.0: 'blue',
+                        0.5: 'lime',
+                        0.7: 'yellow',
+                        1.0: 'red'
+                    }
+                }).addTo(mapaCalor);
+            }
+            
+            // Actualizar estadísticas después de aplicar filtros
+            actualizarEstadisticas();
+        }
+
+        // Cerrar al hacer clic fuera del modal de estadísticas
+        document.getElementById('modalEstadisticas').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEstadisticas();
+            }
+        });
     </script>
 </body>
 </html>

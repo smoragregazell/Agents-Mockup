@@ -1,0 +1,1296 @@
+{
+  "metadata": {
+    "fecha_generacion": "2025-12-19T17:24:14Z",
+    "total_puntos": 108,
+    "version": "1.0"
+  },
+  "puntos_referencia": {
+    "convenios": [
+      {
+        "id": "convenio1",
+        "nombre": "Embotelladora AGA",
+        "lat": 20.74,
+        "lng": -103.42,
+        "tipo": "convenio"
+      },
+      {
+        "id": "convenio2",
+        "nombre": "SEP",
+        "lat": 20.6713,
+        "lng": -103.3774,
+        "tipo": "convenio"
+      },
+      {
+        "id": "convenio3",
+        "nombre": "IMSS",
+        "lat": 20.686694,
+        "lng": -103.326306,
+        "tipo": "convenio"
+      }
+    ],
+    "direcciones": [
+      {
+        "id": 909,
+        "nombre": "Dirección Financiera",
+        "lat": 20.6745,
+        "lng": -103.3873,
+        "tipo": "financiera"
+      },
+      {
+        "id": 123,
+        "nombre": "Dirección Vendedor",
+        "lat": 20.7062,
+        "lng": -103.3639,
+        "tipo": "vendedor"
+      },
+      {
+        "id": 79,
+        "nombre": "Dirección Vendedor",
+        "lat": 20.695,
+        "lng": -103.34,
+        "tipo": "vendedor"
+      }
+    ]
+  },
+  "firmas": [
+    {
+      "id_solicitud": "SOL001",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.73949,
+      "lng": -103.420369,
+      "fecha_firma": "2025-07-03T17:24:14Z",
+      "intensidad": 0.84
+    },
+    {
+      "id_solicitud": "SOL002",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739993,
+      "lng": -103.420187,
+      "fecha_firma": "2025-11-30T17:24:14Z",
+      "intensidad": 0.81
+    },
+    {
+      "id_solicitud": "SOL003",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740035,
+      "lng": -103.420007,
+      "fecha_firma": "2025-08-26T17:24:14Z",
+      "intensidad": 0.86
+    },
+    {
+      "id_solicitud": "SOL004",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.744213,
+      "lng": -103.420838,
+      "fecha_firma": "2025-12-12T17:24:14Z",
+      "intensidad": 0.8
+    },
+    {
+      "id_solicitud": "SOL005",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.74024,
+      "lng": -103.420036,
+      "fecha_firma": "2025-06-06T17:24:14Z",
+      "intensidad": 0.83
+    },
+    {
+      "id_solicitud": "SOL006",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739957,
+      "lng": -103.419934,
+      "fecha_firma": "2025-02-13T17:24:14Z",
+      "intensidad": 0.9
+    },
+    {
+      "id_solicitud": "SOL007",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740161,
+      "lng": -103.422717,
+      "fecha_firma": "2025-06-28T17:24:14Z",
+      "intensidad": 0.75
+    },
+    {
+      "id_solicitud": "SOL008",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.73818,
+      "lng": -103.41709,
+      "fecha_firma": "2025-07-01T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL009",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740016,
+      "lng": -103.419837,
+      "fecha_firma": "2025-10-20T17:24:14Z",
+      "intensidad": 0.88
+    },
+    {
+      "id_solicitud": "SOL010",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739933,
+      "lng": -103.422575,
+      "fecha_firma": "2025-05-13T17:24:14Z",
+      "intensidad": 0.85
+    },
+    {
+      "id_solicitud": "SOL011",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739691,
+      "lng": -103.421573,
+      "fecha_firma": "2025-05-15T17:24:14Z",
+      "intensidad": 0.74
+    },
+    {
+      "id_solicitud": "SOL012",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.741077,
+      "lng": -103.418618,
+      "fecha_firma": "2025-11-13T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL013",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.741325,
+      "lng": -103.415348,
+      "fecha_firma": "2025-07-14T17:24:14Z",
+      "intensidad": 0.78
+    },
+    {
+      "id_solicitud": "SOL014",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.738984,
+      "lng": -103.424001,
+      "fecha_firma": "2025-09-14T17:24:14Z",
+      "intensidad": 0.99
+    },
+    {
+      "id_solicitud": "SOL015",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739937,
+      "lng": -103.42009,
+      "fecha_firma": "2025-06-28T17:24:14Z",
+      "intensidad": 0.91
+    },
+    {
+      "id_solicitud": "SOL016",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.739938,
+      "lng": -103.420004,
+      "fecha_firma": "2025-05-12T17:24:14Z",
+      "intensidad": 0.83
+    },
+    {
+      "id_solicitud": "SOL017",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740086,
+      "lng": -103.419943,
+      "fecha_firma": "2025-09-17T17:24:14Z",
+      "intensidad": 0.94
+    },
+    {
+      "id_solicitud": "SOL018",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740335,
+      "lng": -103.420304,
+      "fecha_firma": "2025-10-26T17:24:14Z",
+      "intensidad": 0.78
+    },
+    {
+      "id_solicitud": "SOL019",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740011,
+      "lng": -103.419783,
+      "fecha_firma": "2025-04-19T17:24:14Z",
+      "intensidad": 0.86
+    },
+    {
+      "id_solicitud": "SOL020",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.742743,
+      "lng": -103.419792,
+      "fecha_firma": "2025-08-16T17:24:14Z",
+      "intensidad": 0.97
+    },
+    {
+      "id_solicitud": "SOL021",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740822,
+      "lng": -103.420038,
+      "fecha_firma": "2025-03-04T17:24:14Z",
+      "intensidad": 0.71
+    },
+    {
+      "id_solicitud": "SOL022",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740029,
+      "lng": -103.420082,
+      "fecha_firma": "2025-02-17T17:24:14Z",
+      "intensidad": 0.99
+    },
+    {
+      "id_solicitud": "SOL023",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.73986,
+      "lng": -103.423383,
+      "fecha_firma": "2025-11-26T17:24:14Z",
+      "intensidad": 0.83
+    },
+    {
+      "id_solicitud": "SOL024",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740599,
+      "lng": -103.419007,
+      "fecha_firma": "2025-10-31T17:24:14Z",
+      "intensidad": 0.99
+    },
+    {
+      "id_solicitud": "SOL025",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.740558,
+      "lng": -103.417807,
+      "fecha_firma": "2025-11-04T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL026",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.66816,
+      "lng": -103.376644,
+      "fecha_firma": "2025-07-29T17:24:14Z",
+      "intensidad": 0.91
+    },
+    {
+      "id_solicitud": "SOL027",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.67138,
+      "lng": -103.377502,
+      "fecha_firma": "2025-06-08T17:24:14Z",
+      "intensidad": 0.76
+    },
+    {
+      "id_solicitud": "SOL028",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671198,
+      "lng": -103.377543,
+      "fecha_firma": "2025-08-30T17:24:14Z",
+      "intensidad": 0.95
+    },
+    {
+      "id_solicitud": "SOL029",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671374,
+      "lng": -103.377385,
+      "fecha_firma": "2025-03-23T17:24:14Z",
+      "intensidad": 0.82
+    },
+    {
+      "id_solicitud": "SOL030",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.674898,
+      "lng": -103.375937,
+      "fecha_firma": "2025-11-26T17:24:14Z",
+      "intensidad": 0.84
+    },
+    {
+      "id_solicitud": "SOL031",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671681,
+      "lng": -103.375623,
+      "fecha_firma": "2025-06-25T17:24:14Z",
+      "intensidad": 0.97
+    },
+    {
+      "id_solicitud": "SOL032",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671309,
+      "lng": -103.377402,
+      "fecha_firma": "2025-06-29T17:24:14Z",
+      "intensidad": 0.96
+    },
+    {
+      "id_solicitud": "SOL033",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671397,
+      "lng": -103.37733,
+      "fecha_firma": "2025-09-18T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL034",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.672069,
+      "lng": -103.377246,
+      "fecha_firma": "2025-10-13T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL035",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.668841,
+      "lng": -103.375934,
+      "fecha_firma": "2025-11-02T17:24:14Z",
+      "intensidad": 0.94
+    },
+    {
+      "id_solicitud": "SOL036",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.670355,
+      "lng": -103.376252,
+      "fecha_firma": "2025-03-04T17:24:14Z",
+      "intensidad": 0.97
+    },
+    {
+      "id_solicitud": "SOL037",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.672943,
+      "lng": -103.376792,
+      "fecha_firma": "2025-05-15T17:24:14Z",
+      "intensidad": 0.96
+    },
+    {
+      "id_solicitud": "SOL038",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671596,
+      "lng": -103.376888,
+      "fecha_firma": "2025-01-28T17:24:14Z",
+      "intensidad": 0.85
+    },
+    {
+      "id_solicitud": "SOL039",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.670993,
+      "lng": -103.377555,
+      "fecha_firma": "2025-06-26T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL040",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.671842,
+      "lng": -103.379055,
+      "fecha_firma": "2025-04-22T17:24:14Z",
+      "intensidad": 0.74
+    },
+    {
+      "id_solicitud": "SOL041",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.668086,
+      "lng": -103.378868,
+      "fecha_firma": "2025-08-31T17:24:14Z",
+      "intensidad": 0.97
+    },
+    {
+      "id_solicitud": "SOL042",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.672641,
+      "lng": -103.375581,
+      "fecha_firma": "2025-07-22T17:24:14Z",
+      "intensidad": 0.83
+    },
+    {
+      "id_solicitud": "SOL043",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.670758,
+      "lng": -103.377952,
+      "fecha_firma": "2025-11-24T17:24:14Z",
+      "intensidad": 0.98
+    },
+    {
+      "id_solicitud": "SOL044",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.672672,
+      "lng": -103.377806,
+      "fecha_firma": "2025-10-25T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL045",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.67026,
+      "lng": -103.379864,
+      "fecha_firma": "2025-09-16T17:24:14Z",
+      "intensidad": 0.84
+    },
+    {
+      "id_solicitud": "SOL046",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686315,
+      "lng": -103.325925,
+      "fecha_firma": "2025-06-16T17:24:14Z",
+      "intensidad": 1.0
+    },
+    {
+      "id_solicitud": "SOL047",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.687805,
+      "lng": -103.329318,
+      "fecha_firma": "2025-10-19T17:24:14Z",
+      "intensidad": 0.84
+    },
+    {
+      "id_solicitud": "SOL048",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.685264,
+      "lng": -103.326631,
+      "fecha_firma": "2025-12-19T17:24:14Z",
+      "intensidad": 0.85
+    },
+    {
+      "id_solicitud": "SOL049",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686569,
+      "lng": -103.326284,
+      "fecha_firma": "2025-09-17T17:24:14Z",
+      "intensidad": 0.92
+    },
+    {
+      "id_solicitud": "SOL050",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.683686,
+      "lng": -103.326496,
+      "fecha_firma": "2025-10-29T17:24:14Z",
+      "intensidad": 0.98
+    },
+    {
+      "id_solicitud": "SOL051",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.68851,
+      "lng": -103.326101,
+      "fecha_firma": "2025-05-05T17:24:14Z",
+      "intensidad": 0.79
+    },
+    {
+      "id_solicitud": "SOL052",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.68615,
+      "lng": -103.326466,
+      "fecha_firma": "2025-12-15T17:24:14Z",
+      "intensidad": 0.92
+    },
+    {
+      "id_solicitud": "SOL053",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.687276,
+      "lng": -103.326464,
+      "fecha_firma": "2025-10-16T17:24:14Z",
+      "intensidad": 0.74
+    },
+    {
+      "id_solicitud": "SOL054",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.685279,
+      "lng": -103.324617,
+      "fecha_firma": "2025-10-11T17:24:14Z",
+      "intensidad": 0.74
+    },
+    {
+      "id_solicitud": "SOL055",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.687473,
+      "lng": -103.326428,
+      "fecha_firma": "2025-03-12T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL056",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.685669,
+      "lng": -103.324844,
+      "fecha_firma": "2025-11-19T17:24:14Z",
+      "intensidad": 0.85
+    },
+    {
+      "id_solicitud": "SOL057",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686355,
+      "lng": -103.32721,
+      "fecha_firma": "2025-09-20T17:24:14Z",
+      "intensidad": 0.8
+    },
+    {
+      "id_solicitud": "SOL058",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686712,
+      "lng": -103.326307,
+      "fecha_firma": "2025-08-10T17:24:14Z",
+      "intensidad": 0.94
+    },
+    {
+      "id_solicitud": "SOL059",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686696,
+      "lng": -103.326308,
+      "fecha_firma": "2025-12-19T17:24:14Z",
+      "intensidad": 0.73
+    },
+    {
+      "id_solicitud": "SOL060",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.68683,
+      "lng": -103.326758,
+      "fecha_firma": "2025-10-06T17:24:14Z",
+      "intensidad": 0.81
+    },
+    {
+      "id_solicitud": "SOL061",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.685405,
+      "lng": -103.326267,
+      "fecha_firma": "2025-04-19T17:24:14Z",
+      "intensidad": 0.71
+    },
+    {
+      "id_solicitud": "SOL062",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.687804,
+      "lng": -103.326018,
+      "fecha_firma": "2025-08-28T17:24:14Z",
+      "intensidad": 0.71
+    },
+    {
+      "id_solicitud": "SOL063",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.686671,
+      "lng": -103.326237,
+      "fecha_firma": "2025-05-30T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL064",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.67394,
+      "lng": -103.387258,
+      "fecha_firma": "2025-06-13T17:24:14Z",
+      "intensidad": 0.88
+    },
+    {
+      "id_solicitud": "SOL065",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.67401,
+      "lng": -103.385138,
+      "fecha_firma": "2025-07-03T17:24:14Z",
+      "intensidad": 0.97
+    },
+    {
+      "id_solicitud": "SOL066",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.675523,
+      "lng": -103.38622,
+      "fecha_firma": "2025-02-24T17:24:14Z",
+      "intensidad": 0.95
+    },
+    {
+      "id_solicitud": "SOL067",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.674457,
+      "lng": -103.387512,
+      "fecha_firma": "2025-04-06T17:24:14Z",
+      "intensidad": 0.94
+    },
+    {
+      "id_solicitud": "SOL068",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.675857,
+      "lng": -103.386471,
+      "fecha_firma": "2025-08-12T17:24:14Z",
+      "intensidad": 0.91
+    },
+    {
+      "id_solicitud": "SOL069",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.67563,
+      "lng": -103.38835,
+      "fecha_firma": "2025-08-24T17:24:14Z",
+      "intensidad": 0.82
+    },
+    {
+      "id_solicitud": "SOL070",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.676616,
+      "lng": -103.386368,
+      "fecha_firma": "2025-08-04T17:24:14Z",
+      "intensidad": 0.9
+    },
+    {
+      "id_solicitud": "SOL071",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.673182,
+      "lng": -103.38928,
+      "fecha_firma": "2025-07-26T17:24:14Z",
+      "intensidad": 0.88
+    },
+    {
+      "id_solicitud": "SOL072",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.674004,
+      "lng": -103.386064,
+      "fecha_firma": "2025-09-24T17:24:14Z",
+      "intensidad": 0.91
+    },
+    {
+      "id_solicitud": "SOL073",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.674883,
+      "lng": -103.387538,
+      "fecha_firma": "2025-03-07T17:24:14Z",
+      "intensidad": 0.84
+    },
+    {
+      "id_solicitud": "SOL074",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.674412,
+      "lng": -103.387735,
+      "fecha_firma": "2025-10-27T17:24:14Z",
+      "intensidad": 0.93
+    },
+    {
+      "id_solicitud": "SOL075",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.675457,
+      "lng": -103.388348,
+      "fecha_firma": "2025-07-29T17:24:14Z",
+      "intensidad": 0.88
+    },
+    {
+      "id_solicitud": "SOL076",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.706213,
+      "lng": -103.363809,
+      "fecha_firma": "2025-06-10T17:24:14Z",
+      "intensidad": 0.73
+    },
+    {
+      "id_solicitud": "SOL077",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.705918,
+      "lng": -103.364524,
+      "fecha_firma": "2025-08-10T17:24:14Z",
+      "intensidad": 0.83
+    },
+    {
+      "id_solicitud": "SOL078",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.705916,
+      "lng": -103.364219,
+      "fecha_firma": "2025-06-16T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL079",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681537,
+      "lng": -103.366108,
+      "fecha_firma": "2025-01-05T17:24:14Z",
+      "intensidad": 0.81
+    },
+    {
+      "id_solicitud": "SOL080",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681112,
+      "lng": -103.365714,
+      "fecha_firma": "2025-08-09T17:24:14Z",
+      "intensidad": 0.69
+    },
+    {
+      "id_solicitud": "SOL081",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.681888,
+      "lng": -103.366331,
+      "fecha_firma": "2025-10-01T17:24:14Z",
+      "intensidad": 0.81
+    },
+    {
+      "id_solicitud": "SOL082",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.682179,
+      "lng": -103.367779,
+      "fecha_firma": "2025-11-23T17:24:14Z",
+      "intensidad": 0.85
+    },
+    {
+      "id_solicitud": "SOL083",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.681709,
+      "lng": -103.36678,
+      "fecha_firma": "2025-09-05T17:24:14Z",
+      "intensidad": 0.66
+    },
+    {
+      "id_solicitud": "SOL084",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681493,
+      "lng": -103.366922,
+      "fecha_firma": "2025-07-26T17:24:14Z",
+      "intensidad": 0.89
+    },
+    {
+      "id_solicitud": "SOL085",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681086,
+      "lng": -103.36418,
+      "fecha_firma": "2025-10-23T17:24:14Z",
+      "intensidad": 0.73
+    },
+    {
+      "id_solicitud": "SOL086",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.683298,
+      "lng": -103.36573,
+      "fecha_firma": "2025-11-18T17:24:14Z",
+      "intensidad": 0.66
+    },
+    {
+      "id_solicitud": "SOL087",
+      "id_vendedor": 123,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.682387,
+      "lng": -103.365897,
+      "fecha_firma": "2025-10-18T17:24:14Z",
+      "intensidad": 0.76
+    },
+    {
+      "id_solicitud": "SOL088",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.680852,
+      "lng": -103.367165,
+      "fecha_firma": "2025-06-16T17:24:14Z",
+      "intensidad": 0.69
+    },
+    {
+      "id_solicitud": "SOL089",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.681051,
+      "lng": -103.365799,
+      "fecha_firma": "2025-07-26T17:24:14Z",
+      "intensidad": 0.61
+    },
+    {
+      "id_solicitud": "SOL090",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681771,
+      "lng": -103.366538,
+      "fecha_firma": "2025-09-01T17:24:14Z",
+      "intensidad": 0.9
+    },
+    {
+      "id_solicitud": "SOL091",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.680958,
+      "lng": -103.368074,
+      "fecha_firma": "2025-07-02T17:24:14Z",
+      "intensidad": 0.9
+    },
+    {
+      "id_solicitud": "SOL092",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.681602,
+      "lng": -103.366403,
+      "fecha_firma": "2025-09-03T17:24:14Z",
+      "intensidad": 0.77
+    },
+    {
+      "id_solicitud": "SOL093",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.681162,
+      "lng": -103.364537,
+      "fecha_firma": "2025-10-27T17:24:14Z",
+      "intensidad": 0.71
+    },
+    {
+      "id_solicitud": "SOL094",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.622984,
+      "lng": -103.417568,
+      "fecha_firma": "2025-07-10T17:24:14Z",
+      "intensidad": 0.62
+    },
+    {
+      "id_solicitud": "SOL095",
+      "id_vendedor": 79,
+      "id_convenio": "convenio3",
+      "id_direccion_financiera": 909,
+      "lat": 20.694917,
+      "lng": -103.397428,
+      "fecha_firma": "2025-09-02T17:24:14Z",
+      "intensidad": 0.56
+    },
+    {
+      "id_solicitud": "SOL096",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.643791,
+      "lng": -103.381533,
+      "fecha_firma": "2025-04-19T17:24:14Z",
+      "intensidad": 0.71
+    },
+    {
+      "id_solicitud": "SOL097",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.657692,
+      "lng": -103.373578,
+      "fecha_firma": "2025-12-09T17:24:14Z",
+      "intensidad": 0.68
+    },
+    {
+      "id_solicitud": "SOL098",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.72769,
+      "lng": -103.348531,
+      "fecha_firma": "2025-11-02T17:24:14Z",
+      "intensidad": 0.75
+    },
+    {
+      "id_solicitud": "SOL099",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.734683,
+      "lng": -103.353862,
+      "fecha_firma": "2025-06-09T17:24:14Z",
+      "intensidad": 0.53
+    },
+    {
+      "id_solicitud": "SOL100",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.719313,
+      "lng": -103.307577,
+      "fecha_firma": "2025-07-18T17:24:14Z",
+      "intensidad": 0.56
+    },
+    {
+      "id_solicitud": "SOL101",
+      "id_vendedor": 79,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.708715,
+      "lng": -103.442607,
+      "fecha_firma": "2025-12-15T17:24:14Z",
+      "intensidad": 0.61
+    },
+    {
+      "id_solicitud": "SOL102",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.644847,
+      "lng": -103.444304,
+      "fecha_firma": "2025-11-19T17:24:14Z",
+      "intensidad": 0.57
+    },
+    {
+      "id_solicitud": "SOL103",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.609324,
+      "lng": -103.351061,
+      "fecha_firma": "2025-07-19T17:24:14Z",
+      "intensidad": 0.61
+    },
+    {
+      "id_solicitud": "SOL104",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "id_direccion_financiera": 909,
+      "lat": 20.658145,
+      "lng": -103.365357,
+      "fecha_firma": "2025-07-24T17:24:14Z",
+      "intensidad": 0.78
+    },
+    {
+      "id_solicitud": "SOL105",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.668339,
+      "lng": -103.360674,
+      "fecha_firma": "2025-09-17T17:24:14Z",
+      "intensidad": 0.59
+    },
+    {
+      "id_solicitud": "SOL106",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.706816,
+      "lng": -103.409256,
+      "fecha_firma": "2025-04-04T17:24:14Z",
+      "intensidad": 0.74
+    },
+    {
+      "id_solicitud": "SOL107",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.688938,
+      "lng": -103.369018,
+      "fecha_firma": "2025-12-04T17:24:14Z",
+      "intensidad": 0.61
+    },
+    {
+      "id_solicitud": "SOL108",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "id_direccion_financiera": 909,
+      "lat": 20.665086,
+      "lng": -103.36516,
+      "fecha_firma": "2025-08-22T17:24:14Z",
+      "intensidad": 0.62
+    }
+  ],
+  "alertas": [
+    {
+      "id_credito": "CRED001",
+      "id_solicitud": "SOL094",
+      "id_persona": "PER094",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "fecha_deteccion": "2025-07-15T10:30:00Z",
+      "razon": "Firma realizada a 7.2 km del convenio esperado (Embotelladora AGA). Distancia excede significativamente el umbral permitido de 500 metros. Ubicación sospechosa: zona sur de Guadalajara sin relación aparente con puntos de operación.",
+      "coordenadas_firma": {
+        "lat": 20.622984,
+        "lng": -103.417568
+      },
+      "distancia_convenio_metros": 7200,
+      "severidad": "alta"
+    },
+    {
+      "id_credito": "CRED002",
+      "id_solicitud": "SOL098",
+      "id_persona": "PER098",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "fecha_deteccion": "2025-11-05T14:20:00Z",
+      "razon": "Firma realizada a 11.8 km del convenio esperado. Ubicación en zona norte de Guadalajara completamente alejada de todos los puntos de referencia (convenios, financiera, vendedores). Patrón geográfico inconsistente con operaciones normales.",
+      "coordenadas_firma": {
+        "lat": 20.72769,
+        "lng": -103.348531
+      },
+      "distancia_convenio_metros": 11800,
+      "severidad": "alta"
+    },
+    {
+      "id_credito": "CRED003",
+      "id_solicitud": "SOL099",
+      "id_persona": "PER099",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "fecha_deteccion": "2025-06-12T09:15:00Z",
+      "razon": "Firma a 10.5 km del convenio. Coordenadas extremadamente alejadas del área de operación esperada. Mismo patrón que CRED002, sugiriendo posible red de fraude coordinado.",
+      "coordenadas_firma": {
+        "lat": 20.734683,
+        "lng": -103.353862
+      },
+      "distancia_convenio_metros": 10500,
+      "severidad": "alta"
+    },
+    {
+      "id_credito": "CRED004",
+      "id_solicitud": "SOL100",
+      "id_persona": "PER100",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "fecha_deteccion": "2025-07-20T16:45:00Z",
+      "razon": "Firma realizada a 13.2 km del convenio SEP esperado, dirección este-noreste. Ubicación completamente fuera del área metropolitana de operación. Distancia excesiva indica posible falsificación de geolocalización o suplantación de identidad.",
+      "coordenadas_firma": {
+        "lat": 20.719313,
+        "lng": -103.307577
+      },
+      "distancia_convenio_metros": 13200,
+      "severidad": "crítica"
+    },
+    {
+      "id_credito": "CRED005",
+      "id_solicitud": "SOL076",
+      "id_persona": "PER076",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "fecha_deteccion": "2025-06-12T11:30:00Z",
+      "razon": "Firma realizada exactamente en la dirección del vendedor (ID 123) en lugar del convenio esperado (SEP). Aunque la distancia es menor (3.8 km), el patrón indica posible operación fuera de protocolo o suplantación. Múltiples firmas en esta ubicación sugieren patrón sistemático.",
+      "coordenadas_firma": {
+        "lat": 20.706213,
+        "lng": -103.363809
+      },
+      "distancia_convenio_metros": 3800,
+      "severidad": "media"
+    }
+  ],
+  "creditos_perdidos": [
+    {
+      "id_credito": "PERD001",
+      "id_solicitud": "SOL094",
+      "id_persona": "PER094",
+      "id_vendedor": 79,
+      "id_convenio": "convenio1",
+      "fecha_declaracion_perdida": "2025-08-20T14:00:00Z",
+      "monto_perdido": 45000,
+      "razon_perdida": "Crédito declarado como pérdida total. Cliente no realizó ningún pago desde la firma. La ubicación sospechosa de la firma (7.2 km del convenio) fue un indicador temprano de riesgo que se materializó.",
+      "relacionado_con_alerta": "CRED001",
+      "coordenadas_firma": {
+        "lat": 20.622984,
+        "lng": -103.417568
+      },
+      "estado": "perdida_total"
+    },
+    {
+      "id_credito": "PERD002",
+      "id_solicitud": "SOL098",
+      "id_persona": "PER098",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "fecha_declaracion_perdida": "2025-12-01T10:15:00Z",
+      "monto_perdido": 62000,
+      "razon_perdida": "Pérdida total confirmada. Cliente desapareció después del primer mes. La alerta previa por ubicación anómala (11.8 km del convenio) se confirmó como fraude. Identidad posiblemente suplantada.",
+      "relacionado_con_alerta": "CRED002",
+      "coordenadas_firma": {
+        "lat": 20.72769,
+        "lng": -103.348531
+      },
+      "estado": "perdida_total"
+    },
+    {
+      "id_credito": "PERD003",
+      "id_solicitud": "SOL100",
+      "id_persona": "PER100",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "fecha_declaracion_perdida": "2025-09-15T16:30:00Z",
+      "monto_perdido": 78000,
+      "razon_perdida": "Crédito en pérdida total. Cliente realizó solo 2 pagos antes de desaparecer. La alerta crítica por distancia excesiva (13.2 km) fue un predictor preciso del riesgo. Operación fraudulenta confirmada.",
+      "relacionado_con_alerta": "CRED004",
+      "coordenadas_firma": {
+        "lat": 20.719313,
+        "lng": -103.307577
+      },
+      "estado": "perdida_total"
+    },
+    {
+      "id_credito": "PERD004",
+      "id_solicitud": "SOL045",
+      "id_persona": "PER045",
+      "id_vendedor": 123,
+      "id_convenio": "convenio2",
+      "fecha_declaracion_perdida": "2025-10-10T11:20:00Z",
+      "monto_perdido": 55000,
+      "razon_perdida": "Pérdida total. Cliente relacionado con el mismo vendedor (123) que tiene múltiples alertas. Ubicación de firma cercana a zona de alertas previas. Patrón de fraude sistemático detectado.",
+      "relacionado_con_alerta": "CRED005",
+      "coordenadas_firma": {
+        "lat": 20.67026,
+        "lng": -103.379864
+      },
+      "estado": "perdida_total"
+    },
+    {
+      "id_credito": "PERD005",
+      "id_solicitud": "SOL099",
+      "id_persona": "PER099",
+      "id_vendedor": 123,
+      "id_convenio": "convenio1",
+      "fecha_declaracion_perdida": "2025-07-25T09:45:00Z",
+      "monto_perdido": 68000,
+      "razon_perdida": "Pérdida total confirmada. Parte de la red de fraude coordinado detectada en alerta CRED003. Múltiples créditos del mismo vendedor en ubicaciones anómalas resultaron en pérdidas. Patrón geográfico consistente con fraude organizado.",
+      "relacionado_con_alerta": "CRED003",
+      "coordenadas_firma": {
+        "lat": 20.734683,
+        "lng": -103.353862
+      },
+      "estado": "perdida_total"
+    }
+  ]
+}
