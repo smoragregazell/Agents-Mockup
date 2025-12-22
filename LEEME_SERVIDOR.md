@@ -12,26 +12,33 @@ Si tienes Python instalado:
 python servidor_local.py
 ```
 
-O si no funciona, usa:
+El servidor usará el puerto **8080** por defecto. Si ese puerto también está ocupado, intentará automáticamente con 8081, 8082, etc.
+
+**Para especificar un puerto manualmente:**
 ```bash
-python -m http.server 8000
+python servidor_local.py 9000
+```
+
+O si prefieres usar el módulo http.server directamente:
+```bash
+python -m http.server 8080
 ```
 
 Luego abre en tu navegador:
 ```
-http://localhost:8000/mock.html
+http://localhost:8080/mock.html
 ```
 
 ### Opción 2: Node.js
 Si tienes Node.js instalado:
 
 ```bash
-npx http-server -p 8000
+npx http-server -p 8080
 ```
 
 Luego abre en tu navegador:
 ```
-http://localhost:8000/mock.html
+http://localhost:8080/mock.html
 ```
 
 ### Opción 3: Extensiones del navegador
@@ -42,12 +49,12 @@ http://localhost:8000/mock.html
 Si tienes PHP instalado:
 
 ```bash
-php -S localhost:8000
+php -S localhost:8080
 ```
 
 Luego abre en tu navegador:
 ```
-http://localhost:8000/mock.html
+http://localhost:8080/mock.html
 ```
 
 ## Verificación
